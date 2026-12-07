@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Ôn tập Bài 7: Sắp xếp để dễ tìm — Tin học lớp 3</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <script>document.documentElement.classList.add('js');</script>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        color-scheme: light;
+        --bg: #f0f7ee;
+        --surface: #ffffff;
+        --surface-soft: #e7f3e2;
+        --ink: #17352a;
+        --ink-soft: #44604f;
+        --green: #0e7a5f;
+        --green-bright: #159a4c;
+        --green-soft: #dff2e4;
+        --amber: #b97d0a;
+        --amber-bg: #fff3cf;
+        --amber-border: #f0c94e;
+        --sky: #1d6fb8;
+        --sky-bg: #e3f0fc;
+        --rose: #c2437e;
+        --rose-bg: #fde7f1;
+        --correct: #178a4c;
+        --correct-bg: #e2f6e8;
+        --wrong: #c0392b;
+        --wrong-bg: #fdecea;
+        --line: #cfe3d2;
+        --shadow: 0 10px 30px rgba(23, 80, 55, .12);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --bg: #0e1f18;
+          --surface: #173028;
+          --surface-soft: #1d3a2f;
+          --ink: #eaf6ee;
+          --ink-soft: #b9d4c2;
+          --green: #4cc38a;
+          --green-bright: #5ed598;
+          --green-soft: #1d4232;
+          --amber: #f2c14e;
+          --amber-bg: #3d3312;
+          --amber-border: #8a6d1d;
+          --sky: #7db9ec;
+          --sky-bg: #173650;
+          --rose: #f093c0;
+          --rose-bg: #452036;
+          --correct: #5ed598;
+          --correct-bg: #17402a;
+          --wrong: #ff9d8f;
+          --wrong-bg: #4a201b;
+          --line: #2c4a3b;
+          --shadow: 0 10px 30px rgba(0, 0, 0, .4);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 1.125rem;
+        line-height: 1.55;
+      }
+      h1, h2, h3, .display { font-family: "Baloo 2", "Nunito", system-ui, sans-serif; line-height: 1.2; }
+      img { max-width: 100%; }
+      a { color: var(--green); }
+
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 1.1rem; }
+
+      /* ---------- Top bar ---------- */
+      .topbar {
+        position: sticky; top: 0; z-index: 50;
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar-in {
+        display: flex; align-items: center; gap: .6rem; flex-wrap: wrap;
+        padding: .55rem 0;
+      }
+      .home-btn {
+        display: inline-flex; align-items: center; gap: .45rem;
+        background: var(--green); color: #fff; text-decoration: none;
+        font-weight: 800; font-size: 1rem;
+        padding: .5rem 1rem; border-radius: 999px;
+        min-height: 2.75rem;
+      }
+      .home-btn:hover { filter: brightness(1.08); }
+      .topbar-title { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1.15rem; margin-right: auto; }
+      .topnav { display: flex; gap: .4rem; flex-wrap: wrap; }
+      .topnav a {
+        text-decoration: none; color: var(--ink); font-weight: 700; font-size: .98rem;
+        background: var(--surface-soft); border: 1px solid var(--line);
+        padding: .45rem .9rem; border-radius: 999px;
+        display: inline-flex; align-items: center; min-height: 2.5rem;
+      }
+      .topnav a:hover { border-color: var(--green); color: var(--green); }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 2rem 0 1rem; }
+      .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 2rem; align-items: start; }
+      .pill {
+        display: inline-block; background: var(--amber-bg); color: var(--amber);
+        border: 1.5px solid var(--amber-border);
+        font-weight: 800; font-size: .95rem;
+        padding: .4rem 1rem; border-radius: 999px; margin-bottom: 1rem;
+      }
+      h1 { font-size: clamp(2.1rem, 5.2vw, 3.3rem); font-weight: 800; margin: 0 0 .8rem; }
+      h1 .hl { color: var(--green-bright); }
+      .hero-intro { font-size: 1.2rem; color: var(--ink-soft); margin: 0 0 1.2rem; }
+      .recall {
+        position: relative; background: var(--surface);
+        border: 2.5px solid var(--sky); border-radius: 18px;
+        padding: 1.3rem 1.3rem 1.1rem; margin: 1.6rem 0 1rem;
+      }
+      .recall-tag {
+        position: absolute; top: -.85rem; left: 1.1rem;
+        background: var(--sky); color: #fff;
+        font-weight: 800; font-size: .92rem;
+        padding: .25rem .9rem; border-radius: 999px;
+      }
+      .recall p { margin: 0; font-weight: 800; font-size: 1.22rem; }
+      .recall-answer { font-size: 1.12rem; margin: 0 0 1.4rem; }
+      .recall-answer strong { color: var(--wrong); }
+      .cta-row { display: flex; gap: .7rem; flex-wrap: wrap; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+        font-family: "Baloo 2", sans-serif; font-weight: 700; font-size: 1.12rem;
+        text-decoration: none; border-radius: 999px; cursor: pointer;
+        padding: .7rem 1.5rem; min-height: 3.2rem; border: 2px solid transparent;
+      }
+      .btn-green { background: var(--green-bright); color: #fff; }
+      .btn-green:hover { filter: brightness(1.07); }
+      .btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
+      .btn-ghost:hover { border-color: var(--green); color: var(--green); }
+      .hero-figure { margin: 0; }
+      .hero-figure img {
+        width: 100%; height: auto; display: block;
+        border-radius: 22px; box-shadow: var(--shadow);
+        border: 3px solid var(--surface);
+      }
+      .hero-figure figcaption { text-align: center; color: var(--ink-soft); font-size: 1rem; margin-top: .6rem; }
+
+      .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: .9rem; margin: 2rem 0 .5rem; }
+      .stat {
+        background: var(--surface); border: 1.5px solid var(--line); border-radius: 18px;
+        padding: 1rem .6rem; text-align: center;
+      }
+      .stat b { display: block; font-family: "Baloo 2", sans-serif; font-size: 1.9rem; font-weight: 800; }
+      .stat span { color: var(--ink-soft); font-weight: 700; font-size: 1rem; }
+      .stat:nth-child(1) b { color: var(--green-bright); }
+      .stat:nth-child(2) b { color: var(--rose); }
+      .stat:nth-child(3) b { color: var(--sky); }
+      .stat:nth-child(4) b { color: var(--amber); }
+
+      /* ---------- Sections ---------- */
+      section { padding: 2.2rem 0 .6rem; scroll-margin-top: 5.2rem; }
+      .sec-head { display: flex; align-items: center; gap: .9rem; margin-bottom: .4rem; }
+      .sec-num {
+        flex: none; width: 3rem; height: 3rem; border-radius: 14px;
+        display: grid; place-items: center;
+        font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1.5rem; color: #fff;
+      }
+      .sec-1 .sec-num { background: var(--green-bright); }
+      .sec-2 .sec-num { background: var(--rose); }
+      .sec-3 .sec-num { background: var(--sky); }
+      .sec-4 .sec-num { background: var(--amber); }
+      h2 { font-size: clamp(1.6rem, 3.6vw, 2.2rem); font-weight: 800; margin: 0; }
+      .sec-sub { color: var(--ink-soft); font-size: 1.12rem; margin: .2rem 0 1.4rem; }
+
+      /* Goals */
+      .goals {
+        background: var(--green-soft); border: 1.5px solid var(--line); border-radius: 18px;
+        padding: 1.2rem 1.4rem; margin-bottom: 1.4rem;
+      }
+      .goals h3 { margin: 0 0 .6rem; font-size: 1.25rem; }
+      .goals ul { margin: 0; padding-left: 1.3rem; }
+      .goals li { margin: .3rem 0; font-weight: 600; }
+
+      /* Knowledge cards */
+      .know-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+      .know-card {
+        background: var(--surface); border: 1.5px solid var(--line); border-radius: 20px;
+        padding: 1.4rem 1.5rem; box-shadow: var(--shadow);
+      }
+      .know-card h3 { margin: 0 0 .6rem; font-size: 1.35rem; color: var(--green); }
+      .know-card p { margin: 0 0 .6rem; }
+      .know-card p:last-child { margin-bottom: 0; }
+      .know-card ul { margin: .4rem 0; padding-left: 1.25rem; }
+      .know-card li { margin: .45rem 0; }
+      .know-card .grp b { color: var(--green); }
+      .know-card.wide { grid-column: 1 / -1; }
+      .know-card.remember {
+        background: var(--amber-bg); border: 2.5px solid var(--amber-border);
+        text-align: center;
+      }
+      .know-card.remember h3 { color: var(--amber); }
+      .know-card.remember p { font-family: "Baloo 2", sans-serif; font-weight: 700; font-size: 1.35rem; line-height: 1.4; }
+
+      /* ---------- Flashcards ---------- */
+      .flash-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+      .flashcard { border-radius: 20px; }
+      .card-inner { position: relative; }
+      .card-face {
+        border-radius: 20px; padding: 1.3rem 1.3rem 1.2rem;
+        border: 2px solid var(--line);
+        display: flex; flex-direction: column; gap: .6rem;
+      }
+      .card-front { background: var(--surface); }
+      .card-back { background: var(--rose-bg); border-color: var(--rose); margin-top: .8rem; }
+      .card-tag {
+        align-self: flex-start; font-weight: 800; font-size: .9rem;
+        padding: .2rem .8rem; border-radius: 999px;
+      }
+      .card-front .card-tag { background: var(--green-soft); color: var(--green); }
+      .card-back .card-tag { background: var(--rose); color: #fff; }
+      .card-q { font-family: "Baloo 2", sans-serif; font-weight: 700; font-size: 1.3rem; margin: 0; line-height: 1.3; }
+      .card-a { font-weight: 700; font-size: 1.08rem; margin: 0; }
+      .card-hint { margin-top: auto; color: var(--ink-soft); font-weight: 700; font-size: .95rem; display: none; }
+
+      /* Flip behaviour only when JavaScript is available */
+      .js .flashcard { perspective: 1200px; cursor: pointer; min-height: 15.5rem; }
+      .js .card-inner { height: 100%; transform-style: preserve-3d; transition: transform .55s ease; }
+      .js .card-face {
+        position: absolute; inset: 0; margin-top: 0;
+        backface-visibility: hidden; -webkit-backface-visibility: hidden;
+        overflow: auto;
+      }
+      .js .card-back { transform: rotateY(180deg); }
+      .js .flashcard.flipped .card-inner { transform: rotateY(180deg); }
+      .js .card-hint { display: block; }
+      .js .flashcard:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
+      @media (prefers-reduced-motion: reduce) {
+        .js .card-inner { transition: none; }
+        html { scroll-behavior: auto; }
+      }
+
+      /* ---------- Quiz & game shared ---------- */
+      .scorebar {
+        display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+        background: var(--surface); border: 1.5px solid var(--line); border-radius: 16px;
+        padding: .9rem 1.3rem; margin-bottom: 1.3rem;
+        font-weight: 800; font-size: 1.12rem;
+      }
+      .scorebar .reset-btn { margin-left: auto; }
+      .reset-btn {
+        font-family: "Nunito", sans-serif; font-weight: 800; font-size: 1rem;
+        background: var(--surface-soft); color: var(--ink);
+        border: 1.5px solid var(--line); border-radius: 999px;
+        padding: .5rem 1.2rem; cursor: pointer; min-height: 2.75rem;
+        display: none;
+      }
+      .reset-btn:hover { border-color: var(--green); color: var(--green); }
+      .js .reset-btn { display: inline-flex; align-items: center; }
+
+      .quiz-q, .situation {
+        background: var(--surface); border: 1.5px solid var(--line); border-radius: 20px;
+        padding: 1.4rem 1.5rem; margin-bottom: 1.2rem; box-shadow: var(--shadow);
+      }
+      .q-text { font-family: "Baloo 2", sans-serif; font-weight: 700; font-size: 1.3rem; margin: 0 0 1rem; line-height: 1.35; }
+      .q-text .q-num { color: var(--sky); }
+      .options { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+      .opt {
+        font-family: "Nunito", sans-serif; font-weight: 700; font-size: 1.08rem; text-align: left;
+        background: var(--surface-soft); color: var(--ink);
+        border: 2px solid var(--line); border-radius: 14px;
+        padding: .8rem 1rem; cursor: pointer; min-height: 3.4rem; width: 100%;
+      }
+      .opt:hover { border-color: var(--sky); }
+      .opt .letter {
+        display: inline-grid; place-items: center; flex: none;
+        width: 1.8rem; height: 1.8rem; border-radius: 50%;
+        background: var(--surface); border: 2px solid var(--line);
+        font-weight: 800; margin-right: .55rem; vertical-align: middle;
+      }
+      .js .opt.picked-correct { background: var(--correct-bg); border-color: var(--correct); }
+      .js .opt.picked-correct .letter { background: var(--correct); border-color: var(--correct); color: #fff; }
+      .js .opt.picked-wrong { background: var(--wrong-bg); border-color: var(--wrong); }
+      .js .opt.picked-wrong .letter { background: var(--wrong); border-color: var(--wrong); color: #fff; }
+      .js .opt.show-correct { border-color: var(--correct); background: var(--correct-bg); }
+      .js .quiz-q.answered .opt, .js .situation.answered .yn-btn { cursor: default; }
+
+      .explain, .sit-feedback {
+        margin: 1rem 0 0; border-radius: 14px; padding: .9rem 1.1rem;
+        font-weight: 600;
+      }
+      .explain { background: var(--sky-bg); }
+      .explain strong { color: var(--sky); }
+      .js .explain, .js .sit-feedback { display: none; }
+      .js .answered .explain, .js .answered .sit-feedback { display: block; }
+      .js .situation.answered .sit-feedback.good { background: var(--correct-bg); }
+      .js .situation.answered .sit-feedback.bad { background: var(--wrong-bg); }
+
+      /* Game */
+      .sit-text { font-family: "Baloo 2", sans-serif; font-weight: 700; font-size: 1.28rem; margin: 0 0 1rem; line-height: 1.35; }
+      .sit-text .q-num { color: var(--amber); }
+      .yn-row { display: flex; gap: .8rem; flex-wrap: wrap; }
+      .yn-btn {
+        flex: 1 1 10rem;
+        font-family: "Baloo 2", sans-serif; font-weight: 700; font-size: 1.25rem;
+        border-radius: 16px; padding: .85rem 1rem; cursor: pointer; min-height: 3.6rem;
+        border: 2.5px solid; background: var(--surface); color: var(--ink);
+      }
+      .yn-yes { border-color: var(--correct); color: var(--correct); }
+      .yn-no { border-color: var(--wrong); color: var(--wrong); }
+      .yn-yes:hover { background: var(--correct-bg); }
+      .yn-no:hover { background: var(--wrong-bg); }
+      .js .yn-btn.picked-correct { background: var(--correct); color: #fff; }
+      .js .yn-btn.picked-wrong { background: var(--wrong); color: #fff; }
+      .sit-feedback { background: var(--amber-bg); }
+      .nojs-note { display: none; }
+
+      /* ---------- Closing ---------- */
+      .closing {
+        margin: 2.4rem 0 1rem; text-align: center;
+        background: var(--green-soft); border: 2.5px solid var(--green);
+        border-radius: 24px; padding: 2.2rem 1.5rem;
+      }
+      .closing p {
+        font-family: "Baloo 2", sans-serif; font-weight: 800;
+        font-size: clamp(1.5rem, 4vw, 2.1rem); line-height: 1.3; margin: 0 0 1.4rem;
+      }
+      footer {
+        text-align: center; color: var(--ink-soft); font-weight: 600;
+        padding: 1.6rem 1rem 2.4rem; font-size: 1rem;
+      }
+      footer p { margin: .15rem 0; }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 860px) {
+        .hero-grid { grid-template-columns: 1fr; }
+        .flash-grid { grid-template-columns: repeat(2, 1fr); }
+        .stats { grid-template-columns: repeat(2, 1fr); }
+      }
+      @media (max-width: 600px) {
+        body { font-size: 1.08rem; }
+        .know-grid { grid-template-columns: 1fr; }
+        .flash-grid { grid-template-columns: 1fr; }
+        .options { grid-template-columns: 1fr; }
+        .topbar-title { display: none; }
+        .topnav a { padding: .45rem .7rem; font-size: .92rem; }
+        .js .flashcard { min-height: 13.5rem; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="home-btn" href="../index.html" aria-label="Về trang chủ">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 11.2 12 3l9 8.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 9.8V21h13V9.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.8 21v-6h4.4v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Về trang chủ
+        </a>
+        <span class="topbar-title">Ôn tập Bài 7</span>
+        <nav class="topnav" aria-label="Các phần của bài ôn tập">
+          <a href="#kien-thuc">Kiến thức</a>
+          <a href="#the-nho">Thẻ nhớ</a>
+          <a href="#trac-nghiem">Trắc nghiệm</a>
+          <a href="#tro-choi">Trò chơi</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- ===== Hero ===== -->
+      <div class="hero">
+        <div class="hero-grid">
+          <div>
+            <span class="pill">Tin học · Lớp 3 · Chủ đề 3: Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin</span>
+            <h1>Bài 7: <span class="hl">Sắp xếp</span> để dễ tìm</h1>
+            <p class="hero-intro">Cùng ôn lại bài học về cách sắp xếp đồ vật và dữ liệu: vì sao sắp xếp hợp lí giúp em tìm mọi thứ nhanh hơn, và cách sắp xếp theo từng yêu cầu cụ thể.</p>
+            <div class="recall">
+              <span class="recall-tag">Câu hỏi gợi nhớ</span>
+              <p>Trong cửa hàng có rất nhiều mặt hàng, chủ cửa hàng đã làm gì để khách tìm nhanh hơn?</p>
+            </div>
+            <p class="recall-answer">Chủ cửa hàng <strong>sắp xếp</strong> hàng vào các ngăn, kệ <strong>theo loại</strong> — nhờ vậy khách hàng tìm được món mình cần nhanh hơn hẳn!</p>
+            <div class="cta-row">
+              <a class="btn btn-green" href="#kien-thuc">Ôn kiến thức ↓</a>
+              <a class="btn btn-ghost" href="#trac-nghiem">Làm trắc nghiệm ngay</a>
+            </div>
+          </div>
+          <figure class="hero-figure">
+            <img src="bai-7-assets/hero.webp" alt="Bạn Máy Tính và hai bạn nhỏ đứng trước các kệ hàng đã được sắp xếp gọn gàng theo loại: kệ quả, kệ rau củ và kệ đồ chơi" width="2048" height="1152" />
+            <figcaption>Hàng hoá xếp theo loại vào từng ngăn, kệ — ai cũng tìm được nhanh hơn!</figcaption>
+          </figure>
+        </div>
+
+        <div class="stats" aria-label="Bài ôn tập gồm có">
+          <div class="stat"><b>4</b><span>kiến thức trọng tâm</span></div>
+          <div class="stat"><b>6</b><span>thẻ nhớ lật mở</span></div>
+          <div class="stat"><b>6</b><span>câu trắc nghiệm</span></div>
+          <div class="stat"><b>6</b><span>tình huống trò chơi</span></div>
+        </div>
+      </div>
+
+      <!-- ===== Phần 1: Kiến thức cần nhớ ===== -->
+      <section class="sec-1" id="kien-thuc">
+        <div class="sec-head">
+          <span class="sec-num" aria-hidden="true">1</span>
+          <h2>Kiến thức cần nhớ</h2>
+        </div>
+        <p class="sec-sub">Em hãy đọc kĩ 4 ý quan trọng nhất của bài học nhé.</p>
+
+        <div class="goals">
+          <h3>Sau bài này em sẽ:</h3>
+          <ul>
+            <li>Giải thích được: nếu sắp xếp những gì ta có một cách hợp lí thì khi cần sẽ tìm được nhanh hơn.</li>
+            <li>Sắp xếp được đồ vật hay dữ liệu hợp lí theo một số yêu cầu cụ thể.</li>
+            <li>Nêu được cách tìm đúng và nhanh đối tượng cần tìm dựa trên sự sắp xếp.</li>
+          </ul>
+        </div>
+
+        <div class="know-grid">
+          <article class="know-card">
+            <h3>1. Sắp xếp hợp lí</h3>
+            <p>Sắp xếp các đồ vật <strong>cùng loại</strong> thành một nhóm hợp lí.</p>
+            <p>Khi cần tìm một đồ vật, em chỉ cần tìm <strong>trong nhóm tương ứng</strong> đã được sắp xếp. Nhờ vậy, việc tìm kiếm sẽ <strong>nhanh hơn</strong>.</p>
+          </article>
+
+          <article class="know-card">
+            <h3>Ví dụ: Tủ quần áo</h3>
+            <p>Quần vào ngăn đựng quần, áo vào ngăn đựng áo.</p>
+            <p>Trong mỗi ngăn lại chia nhỏ hơn nữa: <strong>chồng áo dài tay</strong>, <strong>chồng áo cộc tay</strong>. Cần lấy loại nào, em mở đúng ngăn, đúng chồng đó là thấy ngay.</p>
+          </article>
+
+          <article class="know-card wide">
+            <h3>2. Sắp xếp theo yêu cầu</h3>
+            <p><strong>Sắp xếp</strong> là việc phân loại đồ vật, dữ liệu vào các nhóm sao cho đồ vật, dữ liệu trong mỗi nhóm có <strong>một số đặc điểm chung</strong>.</p>
+            <ul>
+              <li class="grp"><b>Thẻ tên con vật theo nơi sống:</b> Dưới nước (cá mập, tôm, cá hề) — Trên cạn (mèo, ngựa, chó, voi, sư tử). Trong hộp trên cạn lại phân loại tiếp: sống trong rừng (voi, sư tử, ngựa) và nuôi trong gia đình (mèo, chó).</li>
+              <li class="grp"><b>Rau quả theo nhóm:</b> Củ (su hào, cà rốt, khoai tây) — Quả (nhãn, dưa hấu, mít, nho) — Rau (mồng tơi, bắp cải, cà tím).</li>
+              <li class="grp"><b>Các số từ 1 đến 20:</b> chia thành hai nhóm là số chẵn và số lẻ.</li>
+            </ul>
+          </article>
+
+          <article class="know-card wide remember">
+            <h3>Câu ghi nhớ</h3>
+            <p>Sắp xếp các đồ vật hợp lí sẽ giúp em tìm kiếm được nhanh hơn nhờ vào việc tìm kiếm theo quy tắc sắp xếp.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== Phần 2: Thẻ nhớ ===== -->
+      <section class="sec-2" id="the-nho">
+        <div class="sec-head">
+          <span class="sec-num" aria-hidden="true">2</span>
+          <h2>Thẻ nhớ</h2>
+        </div>
+        <p class="sec-sub">Mỗi thẻ có một câu hỏi ở mặt trước và đáp án ở mặt sau. Em hãy bấm vào thẻ để lật xem đáp án nhé!</p>
+
+        <div class="flash-grid">
+          <div class="flashcard" tabindex="0" role="button" aria-label="Thẻ 1: Sắp xếp là gì? Bấm để lật thẻ xem đáp án">
+            <div class="card-inner">
+              <div class="card-face card-front">
+                <span class="card-tag">Thẻ 1 · Câu hỏi</span>
+                <p class="card-q">Sắp xếp là gì?</p>
+                <span class="card-hint">Bấm vào thẻ để lật xem đáp án ↻</span>
+              </div>
+              <div class="card-face card-back">
+                <span class="card-tag">Đáp án</span>
+                <p class="card-a">Phân loại đồ vật, dữ liệu vào các nhóm sao cho đồ vật, dữ liệu trong mỗi nhóm có một số đặc điểm chung.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flashcard" tabindex="0" role="button" aria-label="Thẻ 2: Sắp xếp hợp lí giúp gì? Bấm để lật thẻ xem đáp án">
+            <div class="card-inner">
+              <div class="card-face card-front">
+                <span class="card-tag">Thẻ 2 · Câu hỏi</span>
+                <p class="card-q">Sắp xếp hợp lí giúp gì?</p>
+                <span class="card-hint">Bấm vào thẻ để lật xem đáp án ↻</span>
+              </div>
+              <div class="card-face card-back">
+                <span class="card-tag">Đáp án</span>
+                <p class="card-a">Quản lí đồ vật dễ dàng hơn và tìm kiếm nhanh hơn.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flashcard" tabindex="0" role="button" aria-label="Thẻ 3: Muốn tìm một đồ vật nhanh thì làm thế nào? Bấm để lật thẻ xem đáp án">
+            <div class="card-inner">
+              <div class="card-face card-front">
+                <span class="card-tag">Thẻ 3 · Câu hỏi</span>
+                <p class="card-q">Muốn tìm một đồ vật nhanh thì làm thế nào?</p>
+                <span class="card-hint">Bấm vào thẻ để lật xem đáp án ↻</span>
+              </div>
+              <div class="card-face card-back">
+                <span class="card-tag">Đáp án</span>
+                <p class="card-a">Chỉ tìm trong nhóm tương ứng đã được sắp xếp, tìm theo quy tắc sắp xếp.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flashcard" tabindex="0" role="button" aria-label="Thẻ 4: Tủ quần áo sắp xếp thế nào? Bấm để lật thẻ xem đáp án">
+            <div class="card-inner">
+              <div class="card-face card-front">
+                <span class="card-tag">Thẻ 4 · Câu hỏi</span>
+                <p class="card-q">Tủ quần áo sắp xếp thế nào?</p>
+                <span class="card-hint">Bấm vào thẻ để lật xem đáp án ↻</span>
+              </div>
+              <div class="card-face card-back">
+                <span class="card-tag">Đáp án</span>
+                <p class="card-a">Quần vào ngăn đựng quần, áo vào ngăn đựng áo; áo lại chia thành chồng áo dài tay, áo cộc tay.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flashcard" tabindex="0" role="button" aria-label="Thẻ 5: Thẻ con voi sau khi sắp xếp theo nơi sống ở hộp nào? Bấm để lật thẻ xem đáp án">
+            <div class="card-inner">
+              <div class="card-face card-front">
+                <span class="card-tag">Thẻ 5 · Câu hỏi</span>
+                <p class="card-q">Thẻ con voi sau khi sắp xếp theo nơi sống ở hộp nào?</p>
+                <span class="card-hint">Bấm vào thẻ để lật xem đáp án ↻</span>
+              </div>
+              <div class="card-face card-back">
+                <span class="card-tag">Đáp án</span>
+                <p class="card-a">Ở hộp các con vật sống trên cạn.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flashcard" tabindex="0" role="button" aria-label="Thẻ 6: Sắp xếp các số 1 đến 20 thế nào? Bấm để lật thẻ xem đáp án">
+            <div class="card-inner">
+              <div class="card-face card-front">
+                <span class="card-tag">Thẻ 6 · Câu hỏi</span>
+                <p class="card-q">Sắp xếp các số 1 đến 20 thế nào?</p>
+                <span class="card-hint">Bấm vào thẻ để lật xem đáp án ↻</span>
+              </div>
+              <div class="card-face card-back">
+                <span class="card-tag">Đáp án</span>
+                <p class="card-a">Chia thành hai nhóm: số chẵn và số lẻ, mỗi nhóm 10 số.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Phần 3: Trắc nghiệm ===== -->
+      <section class="sec-3" id="trac-nghiem">
+        <div class="sec-head">
+          <span class="sec-num" aria-hidden="true">3</span>
+          <h2>Trắc nghiệm</h2>
+        </div>
+        <p class="sec-sub">Em hãy chọn đáp án đúng nhất cho mỗi câu. Chọn xong, trang sẽ cho em biết đúng hay sai và giải thích ngay.</p>
+
+        <div class="scorebar">
+          <span id="quiz-score">Em đã trả lời: 0 / 6 câu</span>
+          <button type="button" class="reset-btn" id="quiz-reset">Làm lại từ đầu</button>
+        </div>
+
+        <div class="quiz-q" data-answer="D">
+          <p class="q-text"><span class="q-num">Câu 1.</span> Sắp xếp đồ vật hợp lí sẽ giúp chúng ta:</p>
+          <div class="options">
+            <button type="button" class="opt" data-letter="A"><span class="letter">A</span>Quản lí đồ vật dễ dàng hơn.</button>
+            <button type="button" class="opt" data-letter="B"><span class="letter">B</span>Quản lí đồ vật để người khác khó tìm thấy.</button>
+            <button type="button" class="opt" data-letter="C"><span class="letter">C</span>Tìm kiếm đồ vật nhanh hơn.</button>
+            <button type="button" class="opt" data-letter="D"><span class="letter">D</span>Cả A và C đều đúng.</button>
+          </div>
+          <p class="explain"><strong>Đáp án đúng: D.</strong> Sắp xếp hợp lí vừa giúp quản lí dễ dàng hơn, vừa giúp tìm kiếm nhanh hơn.</p>
+        </div>
+
+        <div class="quiz-q" data-answer="B">
+          <p class="q-text"><span class="q-num">Câu 2.</span> Muốn tìm đúng, nhanh chuột máy tính thì em sẽ tìm ở đâu?</p>
+          <div class="options">
+            <button type="button" class="opt" data-letter="A"><span class="letter">A</span>Nhóm thiết bị điện gia đình.</button>
+            <button type="button" class="opt" data-letter="B"><span class="letter">B</span>Nhóm thiết bị máy tính.</button>
+            <button type="button" class="opt" data-letter="C"><span class="letter">C</span>Tìm lung tung khắp nơi.</button>
+            <button type="button" class="opt" data-letter="D"><span class="letter">D</span>Nhóm đồ chơi.</button>
+          </div>
+          <p class="explain"><strong>Đáp án đúng: B.</strong> Màn hình, Chuột, Thân máy, Bàn phím là nhóm thiết bị máy tính, chỉ cần tìm trong nhóm đó.</p>
+        </div>
+
+        <div class="quiz-q" data-answer="B">
+          <p class="q-text"><span class="q-num">Câu 3.</span> Sau khi sắp xếp thẻ tên con vật theo nơi sống, thẻ con voi ở hộp nào?</p>
+          <div class="options">
+            <button type="button" class="opt" data-letter="A"><span class="letter">A</span>Hộp các con vật sống dưới nước.</button>
+            <button type="button" class="opt" data-letter="B"><span class="letter">B</span>Hộp các con vật sống trên cạn.</button>
+            <button type="button" class="opt" data-letter="C"><span class="letter">C</span>Cả hai hộp.</button>
+            <button type="button" class="opt" data-letter="D"><span class="letter">D</span>Không ở hộp nào.</button>
+          </div>
+          <p class="explain"><strong>Đáp án đúng: B.</strong> Voi sống trên cạn.</p>
+        </div>
+
+        <div class="quiz-q" data-answer="C">
+          <p class="q-text"><span class="q-num">Câu 4.</span> Cà rốt thuộc nhóm nào khi sắp xếp rau quả?</p>
+          <div class="options">
+            <button type="button" class="opt" data-letter="A"><span class="letter">A</span>Quả.</button>
+            <button type="button" class="opt" data-letter="B"><span class="letter">B</span>Rau.</button>
+            <button type="button" class="opt" data-letter="C"><span class="letter">C</span>Củ.</button>
+            <button type="button" class="opt" data-letter="D"><span class="letter">D</span>Không thuộc nhóm nào.</button>
+          </div>
+          <p class="explain"><strong>Đáp án đúng: C.</strong> Cà rốt là củ, cùng nhóm với su hào và khoai tây.</p>
+        </div>
+
+        <div class="quiz-q" data-answer="B">
+          <p class="q-text"><span class="q-num">Câu 5.</span> Trong nhóm đồ chơi xe buýt, ô tô, vợt cầu lông, xe jeep, đồ chơi nào không phù hợp với nhóm?</p>
+          <div class="options">
+            <button type="button" class="opt" data-letter="A"><span class="letter">A</span>Xe buýt.</button>
+            <button type="button" class="opt" data-letter="B"><span class="letter">B</span>Vợt cầu lông.</button>
+            <button type="button" class="opt" data-letter="C"><span class="letter">C</span>Ô tô.</button>
+            <button type="button" class="opt" data-letter="D"><span class="letter">D</span>Xe jeep.</button>
+          </div>
+          <p class="explain"><strong>Đáp án đúng: B.</strong> Ba đồ còn lại đều là xe, vợt cầu lông không phải xe.</p>
+        </div>
+
+        <div class="quiz-q" data-answer="B">
+          <p class="q-text"><span class="q-num">Câu 6.</span> Sách giáo khoa nên xếp vào ngăn nào trên giá sách?</p>
+          <div class="options">
+            <button type="button" class="opt" data-letter="A"><span class="letter">A</span>Ngăn Truyện, thơ.</button>
+            <button type="button" class="opt" data-letter="B"><span class="letter">B</span>Ngăn Sách giáo khoa.</button>
+            <button type="button" class="opt" data-letter="C"><span class="letter">C</span>Ngăn Vở viết.</button>
+            <button type="button" class="opt" data-letter="D"><span class="letter">D</span>Để lẫn lộn với các loại khác.</button>
+          </div>
+          <p class="explain"><strong>Đáp án đúng: B.</strong> Mỗi loại sách xếp riêng một ngăn thì tìm nhanh hơn.</p>
+        </div>
+      </section>
+
+      <!-- ===== Phần 4: Trò chơi ===== -->
+      <section class="sec-4" id="tro-choi">
+        <div class="sec-head">
+          <span class="sec-num" aria-hidden="true">4</span>
+          <h2>Trò chơi: Nên hay Không nên?</h2>
+        </div>
+        <p class="sec-sub">Đọc từng tình huống rồi bấm <strong>Nên</strong> hoặc <strong>Không nên</strong> xem em có chọn đúng không nhé!</p>
+
+        <div class="scorebar">
+          <span id="game-score">Em đã trả lời: 0 / 6 tình huống</span>
+          <button type="button" class="reset-btn" id="game-reset">Chơi lại từ đầu</button>
+        </div>
+
+        <div class="situation" data-correct="no">
+          <p class="sit-text"><span class="q-num">Tình huống 1.</span> Để tất cả đồ dùng học tập lộn xộn trong một hộp.</p>
+          <div class="yn-row">
+            <button type="button" class="yn-btn yn-yes" data-choice="yes">Nên</button>
+            <button type="button" class="yn-btn yn-no" data-choice="no">Không nên</button>
+          </div>
+          <p class="sit-feedback"><strong>Đáp án: Không nên.</strong> Vì tìm đồ sẽ rất lâu.</p>
+        </div>
+
+        <div class="situation" data-correct="yes">
+          <p class="sit-text"><span class="q-num">Tình huống 2.</span> Xếp quần vào ngăn quần, áo vào ngăn áo.</p>
+          <div class="yn-row">
+            <button type="button" class="yn-btn yn-yes" data-choice="yes">Nên</button>
+            <button type="button" class="yn-btn yn-no" data-choice="no">Không nên</button>
+          </div>
+          <p class="sit-feedback"><strong>Đáp án: Nên.</strong> Mỗi loại một ngăn riêng thì tìm nhanh hơn.</p>
+        </div>
+
+        <div class="situation" data-correct="no">
+          <p class="sit-text"><span class="q-num">Tình huống 3.</span> Khi tìm cục tẩy thì lục tung cả hộp đồ dùng.</p>
+          <div class="yn-row">
+            <button type="button" class="yn-btn yn-yes" data-choice="yes">Nên</button>
+            <button type="button" class="yn-btn yn-no" data-choice="no">Không nên</button>
+          </div>
+          <p class="sit-feedback"><strong>Đáp án: Không nên.</strong> Chỉ cần tìm trong nhóm đồ dùng học tập, theo quy tắc sắp xếp.</p>
+        </div>
+
+        <div class="situation" data-correct="yes">
+          <p class="sit-text"><span class="q-num">Tình huống 4.</span> Xếp sách giáo khoa, truyện và vở viết mỗi loại một ngăn riêng.</p>
+          <div class="yn-row">
+            <button type="button" class="yn-btn yn-yes" data-choice="yes">Nên</button>
+            <button type="button" class="yn-btn yn-no" data-choice="no">Không nên</button>
+          </div>
+          <p class="sit-feedback"><strong>Đáp án: Nên.</strong> Tìm sách sẽ nhanh hơn.</p>
+        </div>
+
+        <div class="situation" data-correct="no">
+          <p class="sit-text"><span class="q-num">Tình huống 5.</span> Xếp cá mập vào hộp các con vật sống trên cạn.</p>
+          <div class="yn-row">
+            <button type="button" class="yn-btn yn-yes" data-choice="yes">Nên</button>
+            <button type="button" class="yn-btn yn-no" data-choice="no">Không nên</button>
+          </div>
+          <p class="sit-feedback"><strong>Đáp án: Không nên.</strong> Cá mập sống dưới nước.</p>
+        </div>
+
+        <div class="situation" data-correct="yes">
+          <p class="sit-text"><span class="q-num">Tình huống 6.</span> Chia các số 1 đến 20 thành nhóm số chẵn và số lẻ.</p>
+          <div class="yn-row">
+            <button type="button" class="yn-btn yn-yes" data-choice="yes">Nên</button>
+            <button type="button" class="yn-btn yn-no" data-choice="no">Không nên</button>
+          </div>
+          <p class="sit-feedback"><strong>Đáp án: Nên.</strong> Mỗi nhóm có điểm chung thì tìm số nhanh hơn.</p>
+        </div>
+      </section>
+
+      <!-- ===== Phần kết ===== -->
+      <div class="closing">
+        <p>Sắp xếp hợp lí sẽ giúp em tìm kiếm được nhanh hơn!</p>
+        <a class="btn btn-green" href="../index.html">← Về trang chủ, chọn bài khác để ôn</a>
+      </div>
+    </main>
+
+    <footer>
+      <p>© 2026 | Digitalizing Education with ❤️</p>
+      <p>Built by NoName</p>
+    </footer>
+
+    <script>
+      (function () {
+        /* ----- Flashcards: flip on click / Enter / Space ----- */
+        var cards = document.querySelectorAll('.flashcard');
+        cards.forEach(function (card) {
+          function flip() {
+            var flipped = card.classList.toggle('flipped');
+            card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+          }
+          card.addEventListener('click', flip);
+          card.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); }
+          });
+        });
+
+        /* ----- Quiz ----- */
+        var quizScoreEl = document.getElementById('quiz-score');
+        var quizDone = 0, quizRight = 0;
+        var quizQuestions = document.querySelectorAll('.quiz-q');
+
+        function quizScoreText() {
+          if (quizDone === 0) return 'Em đã trả lời: 0 / 6 câu';
+          var msg = 'Em đã trả lời: ' + quizDone + ' / 6 câu — Đúng ' + quizRight + ' câu.';
+          if (quizDone === 6) {
+            msg += quizRight === 6 ? ' Tuyệt vời, em đúng hết cả 6 câu!' :
+                   quizRight >= 4 ? ' Giỏi lắm, em ôn lại những câu sai nhé!' :
+                   ' Em hãy đọc lại phần Kiến thức rồi làm lại nhé!';
+          }
+          return msg;
+        }
+
+        quizQuestions.forEach(function (q) {
+          var answer = q.getAttribute('data-answer');
+          var opts = q.querySelectorAll('.opt');
+          opts.forEach(function (opt) {
+            opt.addEventListener('click', function () {
+              if (q.classList.contains('answered')) return;
+              q.classList.add('answered');
+              var letter = opt.getAttribute('data-letter');
+              if (letter === answer) {
+                opt.classList.add('picked-correct');
+                quizRight++;
+              } else {
+                opt.classList.add('picked-wrong');
+                opts.forEach(function (o) {
+                  if (o.getAttribute('data-letter') === answer) o.classList.add('show-correct');
+                });
+              }
+              opts.forEach(function (o) { o.disabled = true; });
+              quizDone++;
+              quizScoreEl.textContent = quizScoreText();
+            });
+          });
+        });
+
+        document.getElementById('quiz-reset').addEventListener('click', function () {
+          quizDone = 0; quizRight = 0;
+          quizQuestions.forEach(function (q) {
+            q.classList.remove('answered');
+            q.querySelectorAll('.opt').forEach(function (o) {
+              o.disabled = false;
+              o.classList.remove('picked-correct', 'picked-wrong', 'show-correct');
+            });
+          });
+          quizScoreEl.textContent = quizScoreText();
+        });
+
+        /* ----- Game: Nên hay Không nên ----- */
+        var gameScoreEl = document.getElementById('game-score');
+        var gameDone = 0, gameRight = 0;
+        var situations = document.querySelectorAll('.situation');
+
+        function gameScoreText() {
+          if (gameDone === 0) return 'Em đã trả lời: 0 / 6 tình huống';
+          var msg = 'Em đã trả lời: ' + gameDone + ' / 6 tình huống — Đúng ' + gameRight + ' tình huống.';
+          if (gameDone === 6) {
+            msg += gameRight === 6 ? ' Hoan hô, em đúng hết cả 6 tình huống!' :
+                   gameRight >= 4 ? ' Giỏi lắm! Em xem lại những tình huống sai nhé.' :
+                   ' Em hãy đọc lại phần Kiến thức rồi chơi lại nhé!';
+          }
+          return msg;
+        }
+
+        situations.forEach(function (s) {
+          var correct = s.getAttribute('data-correct');
+          var btns = s.querySelectorAll('.yn-btn');
+          var feedback = s.querySelector('.sit-feedback');
+          btns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              if (s.classList.contains('answered')) return;
+              s.classList.add('answered');
+              if (btn.getAttribute('data-choice') === correct) {
+                btn.classList.add('picked-correct');
+                feedback.classList.add('good');
+                gameRight++;
+              } else {
+                btn.classList.add('picked-wrong');
+                feedback.classList.add('bad');
+              }
+              btns.forEach(function (b) { b.disabled = true; });
+              gameDone++;
+              gameScoreEl.textContent = gameScoreText();
+            });
+          });
+        });
+
+        document.getElementById('game-reset').addEventListener('click', function () {
+          gameDone = 0; gameRight = 0;
+          situations.forEach(function (s) {
+            s.classList.remove('answered');
+            var feedback = s.querySelector('.sit-feedback');
+            feedback.classList.remove('good', 'bad');
+            s.querySelectorAll('.yn-btn').forEach(function (b) {
+              b.disabled = false;
+              b.classList.remove('picked-correct', 'picked-wrong');
+            });
+          });
+          gameScoreEl.textContent = gameScoreText();
+        });
+      })();
+    </script>
+  </body>
+</html>

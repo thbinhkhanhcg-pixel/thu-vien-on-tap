@@ -12,6 +12,18 @@
    ============================================================ */
 window.HUB_LESSONS = [
   {
+    "number": "7",
+    "title": "Sắp xếp để dễ tìm",
+    "subject": "tin-hoc",
+    "grade": "3",
+    "topic": "Chủ đề 3",
+    "semester": "1",
+    "file": "bai-7-sap-xep-de-de-tim.html",
+    "thumb": "assets/bai-7-thumb.jpg",
+    "contains": ["Kiến thức cần nhớ", "6 thẻ nhớ lật", "6 câu trắc nghiệm", "Trò chơi vui"],
+    "keywords": "sắp xếp dễ tìm tổ chức lưu trữ tìm kiếm trao đổi thông tin phân loại số chẵn số lẻ"
+  },
+  {
     "number": "10",
     "title": "Bảo vệ thông tin khi dùng máy tính",
     "subject": "tin-hoc",
