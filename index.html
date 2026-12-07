@@ -1,0 +1,1286 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Trang ôn tập chung — Thư viện bài ôn tập cho học sinh tiểu học</title>
+<meta name="description" content="Nơi em tìm và ôn tập các bài Tin học (lớp 1–5) và Công nghệ (lớp 3–5). Chọn môn, chọn lớp, bấm vào bài là ôn ngay!" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f3f8f4;
+    --surface:#ffffff;
+    --surface-2:#eaf3ed;
+    --ink:#17352e;
+    --muted:#4f6d5e;
+    --line:#cfe0d4;
+    --teal:#0e7a6d;
+    --teal-dark:#09594f;
+    --teal-soft:#d9f2e9;
+    --leaf:#5a9234;
+    --leaf-soft:#eaf3dd;
+    --sun:#f2b01e;
+    --sun-soft:#fdf3d3;
+    --coral:#e4572e;
+    --shadow:0 8px 24px rgba(23,53,46,.10);
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0f1815;
+      --surface:#182420;
+      --surface-2:#22332c;
+      --ink:#edf5ef;
+      --muted:#b0c6b8;
+      --line:#2e453a;
+      --teal:#3ec2ab;
+      --teal-dark:#8fe3d1;
+      --teal-soft:#173a33;
+      --leaf:#9ccc65;
+      --leaf-soft:#26351a;
+      --sun:#ffcf4d;
+      --sun-soft:#3a3013;
+      --coral:#ff8a5f;
+      --shadow:0 8px 24px rgba(0,0,0,.35);
+      color-scheme:dark;
+    }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:18px;line-height:1.6;
+    -webkit-text-size-adjust:100%;
+  }
+  img{max-width:100%;display:block}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 18px 28px}
+
+  /* ---------- Giới thiệu ---------- */
+  .hero{padding:26px 0 10px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:start}
+  @media (max-width:820px){ .hero-grid{grid-template-columns:1fr} }
+  .hero-side{display:flex;flex-direction:column;gap:14px;min-width:0}
+  .hero h1{font-size:clamp(2rem,6vw,3rem);font-weight:900;line-height:1.2;letter-spacing:-.02em;margin:0}
+  .hero h1 .hl{color:var(--teal)}
+  .hero p.lead{color:var(--muted);font-size:1.12rem;line-height:1.65;margin:16px 0 0;max-width:32rem}
+  .hero p.lead strong{color:var(--ink)}
+  /* Khung minh họa giữ NGUYÊN kích thước cũ: hình thư viện hiện đầy đủ
+     cả khung, đúng tỉ lệ 16:9 của ảnh gốc, không thu nhỏ và không cắt.
+     3 nhãn thông tin nhanh được thu nhỏ lại và đặt PHỦ LÊN khoảng trống
+     ở nửa trái của chính tấm hình — đúng vị trí mũi tên chỉ trong ảnh
+     góp ý — nên không tốn thêm diện tích nào ngoài khung hình. */
+  .hero-visual{
+    position:relative;
+    border:2px solid var(--line);border-radius:24px;overflow:hidden;
+    box-shadow:var(--shadow);background:#faf6ee;
+  }
+  .hero-img-wrap{width:100%;aspect-ratio:16/9}
+  .hero-img{width:100%;height:100%;object-fit:cover;object-position:center center}
+  /* 3 nhãn BẰNG NHAU và GỌN: cùng một chiều rộng (cột .quick-facts
+     cố định, chỉ khoảng 1/3 chiều ngang của hình) và cùng một chiều
+     cao cố định, xếp thẳng hàng phủ lên khoảng trống phía trái của
+     hình, chừa khoảng cách rõ ràng với giá sách bên phải để không
+     trông nặng nề. Chữ bên trong căn giữa cả ngang lẫn dọc, cỡ chữ
+     nhỏ theo chiều rộng nhãn: tên môn là dòng chính, khoảng lớp là
+     dòng phụ nhỏ hơn ngay bên dưới. */
+  .quick-facts{
+    position:absolute;left:10px;top:50%;transform:translateY(-50%);
+    display:flex;flex-direction:column;gap:6px;
+    width:150px;
+  }
+  .hero-visual .fact{
+    box-shadow:0 3px 10px rgba(23,53,46,.14);
+    width:100%;height:44px;flex:0 0 44px;
+    padding:4px 10px 4px 4px;gap:6px;
+    justify-content:center;text-align:center;
+  }
+  .hero-visual .fact .dot{width:22px;height:22px;flex:0 0 22px;font-size:.62rem}
+  .hero-visual .fact .fact-text{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    flex:1;min-width:0;line-height:1.25;text-align:center;
+  }
+  .hero-visual .fact .fact-title{font-weight:800;font-size:.76rem;line-height:1.25;white-space:nowrap}
+  .hero-visual .fact .fact-sub{font-weight:600;color:var(--muted);font-size:.64rem;line-height:1.25;white-space:nowrap}
+  .hero-visual .fact .fact-single{font-weight:800;font-size:.68rem;line-height:1.25;white-space:nowrap}
+  /* Điện thoại hẹp: khung hình vẫn giữ nguyên tỉ lệ 16:9 đầy đủ,
+     3 nhãn vẫn bằng nhau nhưng thu nhỏ đồng loạt thêm một mức (cùng
+     rộng, cùng cao, chữ nhỏ theo) để nằm gọn trong khoảng trống phía
+     trái của hình, không che phần minh họa giá sách và các bạn học
+     sinh bên phải */
+  @media (max-width:560px){
+    .quick-facts{left:8px;gap:5px;width:126px}
+    .hero-visual .fact{height:38px;flex-basis:38px;padding:3px 8px 3px 3px;gap:5px}
+    .hero-visual .fact .dot{width:18px;height:18px;flex:0 0 18px;font-size:.52rem}
+    .hero-visual .fact .fact-title{font-size:.64rem}
+    .hero-visual .fact .fact-sub{font-size:.55rem}
+    .hero-visual .fact .fact-single{font-size:.56rem}
+  }
+  .fact{
+    display:flex;align-items:center;gap:10px;
+    background:var(--surface);border:2px solid var(--line);border-radius:999px;
+    padding:10px 16px 10px 10px;font-weight:700;font-size:.98rem;
+  }
+  .fact .dot{
+    width:38px;height:38px;border-radius:50%;flex:0 0 38px;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:900;font-size:.95rem;color:#fff;
+  }
+  .fact .dot.teal{background:var(--teal)}
+  .fact .dot.sun{background:var(--sun);color:#4a3602}
+  .fact .dot.leaf{background:var(--leaf)}
+  .howto{
+    margin-top:18px;background:var(--teal-soft);border-radius:18px;
+    padding:16px 18px;
+  }
+  .howto b{display:block;font-size:1.05rem;margin-bottom:8px}
+  .howto ol{margin:0;padding-left:22px}
+  .howto li{margin:4px 0;font-weight:600}
+  .cta-library{
+    display:inline-flex;align-items:center;justify-content:center;
+    margin-top:18px;background:var(--teal);color:#fff;text-decoration:none;
+    font-weight:800;font-size:1.08rem;border-radius:999px;
+    padding:14px 26px;min-height:56px;box-shadow:var(--shadow);
+  }
+  .cta-library:hover{background:var(--teal-dark)}
+  @media (prefers-color-scheme: dark){ .cta-library{color:#0b2420} .cta-library:hover{color:#0b2420} }
+
+  /* ---------- Thư viện ---------- */
+  .library{padding:28px 0 8px;scroll-margin-top:16px}
+  .library h2{font-size:clamp(1.6rem,4.5vw,2.1rem);font-weight:900;line-height:1.25;margin:0}
+  .library .intro{color:var(--muted);font-size:1.05rem;margin:8px 0 0;max-width:38rem}
+
+  .finder{
+    margin-top:18px;background:var(--surface);border:2px solid var(--line);
+    border-radius:22px;padding:16px;box-shadow:var(--shadow);
+  }
+  .finder label{font-weight:800;font-size:.98rem;display:block;margin-bottom:8px}
+  .search-row{display:flex;gap:10px;flex-wrap:wrap}
+  .search-wrap{flex:1 1 240px;position:relative}
+  .search-wrap svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:22px;height:22px;stroke:var(--muted);fill:none;stroke-width:2.2;stroke-linecap:round;pointer-events:none}
+  .search-wrap input{
+    width:100%;min-height:56px;padding:12px 14px 12px 46px;
+    border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);
+    font-size:1.02rem;font:inherit;
+  }
+  .search-wrap input:focus{outline:3px solid var(--teal-soft);border-color:var(--teal)}
+  .grade-wrap{flex:0 1 180px}
+  .grade-wrap select{
+    width:100%;min-height:56px;padding:12px;border-radius:14px;
+    border:2px solid var(--line);background:var(--bg);color:var(--ink);
+    font-weight:700;font-size:1.02rem;font:inherit;
+  }
+  @media (max-width:520px){ .grade-wrap{flex:1 1 100%} }
+
+  .subject-label{margin-top:18px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{
+    border:2px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:999px;padding:12px 20px;font-weight:800;cursor:pointer;
+    min-height:56px;font-size:1rem;display:inline-flex;align-items:center;gap:8px;font:inherit;
+  }
+  .chip .chip-dot{width:12px;height:12px;border-radius:50%;background:var(--muted);flex:0 0 12px}
+  .chip[data-subject-filter="tin-hoc"] .chip-dot{background:var(--teal)}
+  .chip[data-subject-filter="cong-nghe"] .chip-dot{background:var(--leaf)}
+  .chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  .chip[aria-pressed="true"] .chip-dot{background:#fff}
+  @media (prefers-color-scheme: dark){ .chip[aria-pressed="true"]{color:#0b2420} .chip[aria-pressed="true"] .chip-dot{background:#0b2420} }
+  .note{margin:14px 2px 0;color:var(--muted);font-size:.95rem;font-weight:600}
+
+  /* Nhãn số bài ngay trên từng nút chọn: em nhìn là biết mục đó có mấy bài */
+  .chip .chip-count{
+    background:var(--surface-2);color:var(--teal-dark);
+    border-radius:999px;padding:2px 10px;font-size:.85rem;font-weight:900;line-height:1.5;
+  }
+  .chip[aria-pressed="true"] .chip-count{background:#fff;color:var(--teal-dark)}
+  @media (prefers-color-scheme: dark){ .chip[aria-pressed="true"] .chip-count{background:#0b2420;color:#8fe3d1} }
+  .chip[data-semester-filter="1"] .chip-dot{background:var(--sun)}
+  .chip[data-semester-filter="2"] .chip-dot{background:var(--coral)}
+
+  /* ---------- Thống kê số bài — nằm gọn trong phần giới thiệu, ngay dưới hình ---------- */
+  .stats{
+    margin:0;display:grid;gap:10px;width:100%;
+    grid-template-columns:repeat(3,1fr);
+  }
+  .stat{
+    background:var(--surface);border:2px solid var(--line);border-radius:16px;
+    padding:12px 12px;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;gap:2px;min-width:0;
+  }
+  .stat .num{font-size:1.7rem;font-weight:900;line-height:1.1;color:var(--teal-dark)}
+  @media (max-width:720px){
+    .stats{gap:8px}
+    .stat{padding:10px}
+    .stat .num{font-size:1.5rem}
+    .stat .lbl{font-size:.82rem}
+  }
+  .stat .num.sun{color:#9a6b00}
+  .stat .num.coral{color:var(--coral)}
+  @media (prefers-color-scheme: dark){
+    .stat .num.sun{color:var(--sun)}
+  }
+  .stat .lbl{font-weight:700;font-size:.95rem;color:var(--muted);line-height:1.45}
+  .hero-side .stat .lbl{font-size:.85rem;line-height:1.4}
+  .stats-detail{margin:12px 2px 0;font-weight:700;font-size:1rem;color:var(--muted)}
+  .stats-detail b{color:var(--ink)}
+
+  .result-line{margin:20px 2px 0;font-weight:800;font-size:1.05rem}
+  .result-line span{color:var(--teal-dark)}
+
+  /* ---------- Khu vực bài: lướt ngang bằng mũi tên trái / phải ----------
+     Các thẻ bài xếp thành MỘT HÀNG NGANG trong khung lướt, không xếp
+     dọc xuống dưới nữa — dù thư viện có thêm nhiều bài, trang cũng
+     không dài ra. Em bấm mũi tên hai bên (hoặc vuốt ngang trên điện
+     thoại) để lướt qua các bài. Mỗi thẻ bài là một HÌNH CHỮ NHẬT
+     NẰM NGANG (rộng hơn cao): hình bìa ở cột trái, phần thông tin
+     đã THU NHỎ lại ở cột phải. Mỗi lượt khung lướt hiện 2 thẻ nằm
+     ngang trên máy tính, 1 thẻ trên điện thoại. */
+  .carousel{display:flex;align-items:center;gap:10px;margin-top:14px}
+  .carousel-viewport{
+    flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;scroll-behavior:smooth;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    padding:4px 2px 12px;border-radius:24px;
+  }
+  .carousel-viewport::-webkit-scrollbar{display:none}
+  .carousel-viewport:focus-visible{outline:3px solid var(--teal-soft);outline-offset:2px}
+  @media (prefers-reduced-motion: reduce){ .carousel-viewport{scroll-behavior:auto} }
+  .grid{display:flex;gap:14px;align-items:stretch}
+  .grid>.lesson-card,.grid>.next-card{
+    /* 2 thẻ nằm ngang trong 1 khung: mỗi thẻ rộng (100% - 1 khoảng cách) / 2 */
+    flex:0 0 calc((100% - 14px) / 2);scroll-snap-align:start;scroll-snap-stop:always;
+  }
+  @media (max-width:820px){
+    .carousel{gap:6px}
+    /* Màn hình vừa / điện thoại: 1 thẻ nằm ngang trọn khung mỗi lượt */
+    .grid>.lesson-card,.grid>.next-card{flex-basis:100%}
+  }
+  .carousel-btn{
+    flex:0 0 52px;width:52px;height:52px;border-radius:50%;
+    border:2px solid var(--teal);background:var(--teal);color:#fff;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    box-shadow:var(--shadow);padding:0;font:inherit;
+  }
+  .carousel-btn svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .carousel-btn:hover{background:var(--teal-dark);border-color:var(--teal-dark)}
+  .carousel-btn:disabled{opacity:.3;cursor:default;background:var(--muted);border-color:var(--muted);box-shadow:none}
+  .carousel-btn:disabled:hover{background:var(--muted);border-color:var(--muted)}
+  @media (prefers-color-scheme: dark){ .carousel-btn{color:#0b2420} }
+  @media (max-width:560px){ .carousel-btn{flex-basis:44px;width:44px;height:44px} .carousel-btn svg{width:22px;height:22px} }
+  /* Điện thoại: khung lướt chiếm trọn chiều ngang để thẻ được rộng
+     tối đa; hai nút mũi tên dời xuống hàng ngay dưới thẻ thay vì
+     chen hai bên làm thẻ bị bóp hẹp */
+  @media (max-width:620px){
+    .carousel{flex-wrap:wrap}
+    .carousel-viewport{order:1;flex:1 1 100%}
+    #carousel-prev{order:2}
+    #carousel-next{order:3;margin-left:auto}
+  }
+  .carousel-footer{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:2px;min-height:28px}
+  .carousel-dots{display:flex;align-items:center;gap:8px}
+  .carousel-dot{width:11px;height:11px;border-radius:50%;border:none;padding:0;background:var(--line);cursor:pointer}
+  .carousel-dot.active{background:var(--teal);transform:scale(1.3)}
+  .carousel-count{margin:0;font-weight:800;font-size:.95rem;color:var(--muted)}
+  .carousel-count b{color:var(--teal-dark)}
+  .carousel-hint{margin:6px 2px 0;text-align:center;color:var(--muted);font-size:.92rem;font-weight:600}
+  /* Thẻ bài HÌNH CHỮ NHẬT NẰM NGANG — rộng hơn cao, hai cột:
+       CỘT TRÁI: hình bìa (giữ đúng tỉ lệ 16:9 của ảnh gốc 2048×1152
+       nên hiện trọn vẹn cả ba nhân vật, không bị cắt), căn giữa dọc
+       CỘT PHẢI: phần thông tin ĐÃ THU NHỎ lại cho gọn — hàng nhãn
+       môn / lớp / chủ đề / học kì, tên bài, mục lục xếp 2 cột nhỏ
+       và nút "Vào ôn tập" thấp gọn — để cả thẻ thấp và cân đối
+       theo chiều ngang thay vì thẻ đứng quá dài như trước. */
+  .lesson-card{
+    background:var(--surface);border:2px solid var(--line);border-radius:16px;overflow:hidden;
+    display:flex;flex-direction:row;align-items:center;gap:12px;
+    box-shadow:var(--shadow);padding:12px;
+  }
+  .lesson-card .side{display:block;flex:0 0 158px;width:158px;min-width:0}
+  .lesson-card .thumb-wrap{
+    overflow:hidden;width:100%;aspect-ratio:16/9;
+    background:var(--surface-2);border-radius:10px;
+  }
+  .lesson-card .thumb{
+    width:100%;height:100%;
+    object-fit:cover;object-position:center center;
+  }
+  .lesson-card .card-content{
+    flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;
+  }
+  .lesson-card .head{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .lesson-card .body{padding:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+  /* Điện thoại: thẻ VẪN nằm ngang (hình trái, chữ phải) và hiện
+     1 thẻ một lượt — cột hình thu nhỏ lại, thông tin thu nhỏ thêm
+     một mức nữa cho vừa màn hình, không quay về thẻ đứng */
+  @media (max-width:620px){
+    .lesson-card{padding:10px;gap:9px;border-radius:14px}
+    .lesson-card .side{flex-basis:104px;width:104px}
+    .lesson-card .card-content{gap:5px}
+    .lesson-card .head{gap:4px}
+    .lesson-card .body{gap:5px}
+    .lesson-card h3{font-size:.78rem}
+    .lesson-card .badge{font-size:.54rem;padding:2px 5px}
+    .lesson-card .contains{gap:4px}
+    .lesson-card .contains li{font-size:.62rem;padding:4px 6px;gap:4px;border-radius:6px}
+    .lesson-card .go{min-height:34px;font-size:.72rem;padding:6px 8px;border-radius:8px}
+  }
+  .badges{display:flex;flex-wrap:wrap;gap:3px}
+  .badge{font-size:.58rem;font-weight:800;border-radius:999px;padding:2px 6px;line-height:1.35}
+  .badge.subject-tin-hoc{background:var(--teal-soft);color:var(--teal-dark)}
+  .badge.subject-cong-nghe{background:var(--leaf-soft);color:var(--leaf)}
+  .badge.grade,.badge.topic{background:var(--surface-2);color:var(--muted)}
+  .badge.semester{background:var(--sun-soft);color:#7a5200}
+  @media (prefers-color-scheme: dark){ .badge.semester{color:var(--sun)} }
+  .lesson-card h3{font-size:.88rem;line-height:1.3;font-weight:900;margin:0}
+  .contains{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+  .contains li{
+    font-size:.66rem;font-weight:700;background:var(--surface-2);line-height:1.3;
+    border-radius:6px;padding:5px 7px;display:flex;align-items:center;gap:5px;min-width:0;
+  }
+  .contains li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--sun);flex:0 0 5px}
+  .lesson-card .go{
+    margin-top:0;display:flex;align-items:center;justify-content:center;gap:6px;
+    background:var(--teal);color:#fff;text-decoration:none;font-weight:900;font-size:.78rem;
+    border-radius:9px;padding:7px 10px;min-height:36px;text-align:center;
+  }
+  .lesson-card .go:hover{background:var(--teal-dark)}
+  @media (prefers-color-scheme: dark){ .lesson-card .go{color:#0b2420} .lesson-card .go:hover{color:#0b2420} }
+
+  /* Thẻ chờ cũng là hình chữ nhật nằm ngang cùng khung với thẻ bài,
+     chữ căn giữa thẻ cho cân đối */
+  .next-card{
+    border:3px dashed var(--line);border-radius:16px;background:var(--surface);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+    padding:16px;color:var(--muted);min-height:0;text-align:center;
+  }
+  .next-card h3{color:var(--ink);font-size:.88rem;margin:0}
+  .next-card p{margin:0}
+  @media (max-width:620px){ .next-card h3{font-size:.8rem} }
+
+  .empty-state{
+    display:none;margin-top:16px;background:var(--sun-soft);border:2px solid var(--sun);
+    border-radius:18px;padding:18px;font-weight:700;font-size:1.02rem;
+  }
+  .empty-state.show{display:block}
+  .empty-state button{
+    margin-top:10px;background:var(--surface);border:2px solid var(--line);color:var(--ink);
+    border-radius:999px;padding:10px 18px;font-weight:800;cursor:pointer;min-height:48px;font:inherit;
+  }
+
+  /* ---------- Khu vực Admin ở cuối trang: nút mở + bảng mật khẩu ---------- */
+  .admin-zone{display:flex;justify-content:flex-end;margin-top:30px}
+  .pw-panel{
+    margin-top:16px;border:2px solid var(--teal);border-radius:18px;
+    padding:18px;background:var(--surface);box-shadow:var(--shadow);
+  }
+  .pw-panel h3{margin:0;font-size:1.15rem;line-height:1.35}
+  .pw-panel>p{color:var(--muted);margin:8px 0 0;font-size:.98rem;line-height:1.6}
+  .pw-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .pw-form input{
+    flex:1 1 220px;min-height:52px;padding:11px 13px;border-radius:12px;
+    border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:1rem;
+  }
+  .pw-form input:focus{outline:3px solid var(--teal-soft);border-color:var(--teal)}
+  .admin-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .admin-head h3{flex:1 1 240px}
+  .admin-close{min-height:44px;padding:8px 16px;font-size:.92rem}
+  .admin-note{margin:16px 0 0;color:var(--muted);font-size:.94rem;line-height:1.6}
+  .admin-note strong{color:var(--ink)}
+  .admin-note code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em;
+    background:var(--surface-2);border-radius:6px;padding:1px 6px;word-break:break-all;color:var(--ink);
+  }
+
+  /* ---------- Giao diện Admin cho thầy/cô ---------- */
+  [hidden]{display:none !important}
+  /* Nút mở Admin: chỉ là chữ "Admin" nhỏ, mờ, không viền, không nền —
+     nằm lặng lẽ ở góc dưới trang để không gây chú ý hay tò mò với
+     học sinh; thầy/cô biết chỗ vẫn bấm vào được bình thường. */
+  .admin-open-btn{
+    background:none;border:none;color:var(--muted);opacity:.55;
+    padding:8px 10px;font-weight:600;cursor:pointer;
+    min-height:40px;font:inherit;font-size:.85rem;
+  }
+  .admin-open-btn:hover{opacity:1;text-decoration:underline}
+  .btn-primary{
+    background:var(--teal);color:#fff;border:none;border-radius:999px;
+    padding:12px 22px;font-weight:800;cursor:pointer;min-height:52px;font:inherit;font-size:1rem;
+  }
+  .btn-primary:hover{background:var(--teal-dark)}
+  @media (prefers-color-scheme: dark){ .btn-primary{color:#0b2420} .btn-primary:hover{color:#0b2420} }
+  .btn-ghost{
+    background:var(--surface);border:2px solid var(--line);color:var(--ink);border-radius:999px;
+    padding:12px 20px;font-weight:800;cursor:pointer;min-height:52px;font:inherit;font-size:1rem;
+  }
+  .admin-panel{
+    margin-top:18px;border:2px solid var(--teal);border-radius:18px;
+    padding:18px;background:var(--bg);
+  }
+  .admin-panel h3{margin:0;font-size:1.2rem;line-height:1.35}
+  .admin-panel .admin-intro{color:var(--muted);margin:8px 0 0;font-size:.98rem;line-height:1.6}
+  .admin-panel .admin-intro strong{color:var(--ink)}
+  .admin-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  @media (max-width:640px){ .admin-form{grid-template-columns:1fr} }
+  .admin-form .field{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .admin-form .field.wide{grid-column:1 / -1}
+  .admin-form label{font-weight:800;font-size:.94rem}
+  .admin-form .hint{font-weight:600;color:var(--muted);font-size:.84rem;line-height:1.45}
+  .admin-form input,.admin-form select{
+    width:100%;min-height:52px;padding:11px 13px;border-radius:12px;
+    border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:1rem;
+  }
+  .admin-form input:focus,.admin-form select:focus{outline:3px solid var(--teal-soft);border-color:var(--teal)}
+  .admin-form .submit-row{grid-column:1 / -1;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .admin-status{font-weight:800;color:var(--teal-dark);margin:14px 0 0;min-height:1.4em}
+  .admin-status.error{color:var(--coral)}
+  .admin-panel h4{margin:20px 0 8px;font-size:1.05rem}
+  .admin-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .admin-list li{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:10px 12px;
+  }
+  .admin-list .a-title{font-weight:800;font-size:.96rem}
+  .admin-list .a-meta{color:var(--muted);font-weight:600;font-size:.86rem}
+  .admin-list .a-del{
+    margin-left:auto;background:var(--surface);border:2px solid var(--coral);color:var(--coral);
+    border-radius:999px;padding:7px 14px;font-weight:800;cursor:pointer;min-height:42px;font:inherit;font-size:.9rem;
+  }
+  .admin-download{
+    margin-top:18px;background:var(--teal-soft);border-radius:14px;padding:16px;
+  }
+  .admin-download p{margin:10px 0 0;color:var(--muted);font-size:.94rem;line-height:1.6}
+  .admin-download p strong{color:var(--ink)}
+  .admin-download code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em;
+    background:var(--surface);border-radius:6px;padding:1px 6px;word-break:break-all;color:var(--ink);
+  }
+
+  footer{margin-top:28px;border-top:2px solid var(--line);padding:22px 0 10px;color:var(--muted);font-size:.98rem;font-weight:600;text-align:center}
+  footer p{margin:0;line-height:1.6}
+  footer .footer-built{margin-top:2px;font-size:.95rem}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- ============ GIỚI THIỆU ============ -->
+  <header class="hero">
+    <div class="hero-grid">
+      <div>
+        <h1>Chào em! <span class="hl">Cùng ôn tập thật vui nhé!</span></h1>
+        <p class="lead">Đây là thư viện ôn tập của em. Ở đây có các bài <strong>Tin học</strong> và <strong>Công nghệ</strong> để em ôn lại kiến thức đã học trên lớp — có thẻ nhớ, câu hỏi vui và trò chơi.</p>
+
+        <div class="howto">
+          <b>Em ôn tập như thế này nhé:</b>
+          <ol>
+            <li>Chọn môn, lớp và học kì của em ở bên dưới</li>
+            <li>Tìm bài em muốn ôn</li>
+            <li>Bấm nút <strong>“Vào ôn tập”</strong> là bắt đầu ngay!</li>
+          </ol>
+        </div>
+
+        <a class="cta-library" href="#thu-vien">Xem các bài ôn tập ↓</a>
+      </div>
+      <div class="hero-side">
+        <!-- Khung hình giữ nguyên kích thước cũ, hình hiện đầy đủ;
+             3 nhãn thông tin nhanh thu nhỏ lại và nằm phủ lên khoảng
+             trống phía trái của tấm hình, đúng vị trí mũi tên chỉ dẫn
+             trong ảnh góp ý -->
+        <div class="hero-visual">
+          <div class="quick-facts" aria-label="Thông tin nhanh">
+            <div class="fact"><span class="dot teal">TH</span><span class="fact-text"><span class="fact-title">Tin học</span><span class="fact-sub">Lớp 1 đến 5</span></span></div>
+            <div class="fact"><span class="dot leaf">CN</span><span class="fact-text"><span class="fact-title">Công nghệ</span><span class="fact-sub">Lớp 3 đến 5</span></span></div>
+            <div class="fact"><span class="dot sun">1</span><span class="fact-text"><span class="fact-single" id="fact-ready">bài đang sẵn sàng</span></span></div>
+          </div>
+          <div class="hero-img-wrap">
+            <img class="hero-img" src="assets/hero-library.webp" alt="Minh họa thư viện ôn tập số: giá sách hình màn hình máy tính với sách Tin học, Công nghệ và ba học sinh tiểu học" width="2048" height="1152" />
+          </div>
+        </div>
+        <!-- Thống kê số bài: nằm gọn trong phần giới thiệu, ngay dưới khung hình minh họa -->
+        <div class="stats" aria-label="Thống kê số bài ôn tập">
+          <div class="stat"><span class="num" id="stat-total">1</span><span class="lbl">Tổng số bài trong thư viện</span></div>
+          <div class="stat"><span class="num sun" id="stat-hk1">0</span><span class="lbl">Bài ở Học kì I</span></div>
+          <div class="stat"><span class="num coral" id="stat-hk2">1</span><span class="lbl">Bài ở Học kì II</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ THƯ VIỆN BÀI ÔN TẬP ============ -->
+  <section class="library" id="thu-vien" aria-labelledby="library-title">
+    <h2 id="library-title">Thư viện bài ôn tập</h2>
+    <p class="intro">Em hãy chọn môn, chọn lớp, chọn học kì hoặc gõ tên bài để tìm cho nhanh nhé. Số bài ở mỗi mục đều hiện ngay trên nút chọn để em dễ biết.</p>
+
+    <div class="finder" role="search">
+      <label for="q">Tìm bài học</label>
+      <div class="search-row">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+          <input type="search" id="q" placeholder="Ví dụ: bảo vệ thông tin, bài 10…" aria-label="Tìm bài học theo tên" />
+        </div>
+        <div class="grade-wrap">
+          <select id="grade" aria-label="Chọn lớp">
+            <option value="all">Tất cả các lớp</option>
+            <option value="1">Lớp 1</option>
+            <option value="2">Lớp 2</option>
+            <option value="3">Lớp 3</option>
+            <option value="4">Lớp 4</option>
+            <option value="5">Lớp 5</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="subject-label" id="subject-label"><strong>Chọn môn học:</strong></p>
+      <div class="chips" role="group" aria-labelledby="subject-label">
+        <button type="button" class="chip" data-subject-filter="all" aria-pressed="true"><span class="chip-dot" aria-hidden="true"></span>Cả 2 môn <span class="chip-count" data-count-for="subject-all">1 bài</span></button>
+        <button type="button" class="chip" data-subject-filter="tin-hoc" aria-pressed="false"><span class="chip-dot" aria-hidden="true"></span>Tin học <span class="chip-count" data-count-for="subject-tin-hoc">1 bài</span></button>
+        <button type="button" class="chip" data-subject-filter="cong-nghe" aria-pressed="false"><span class="chip-dot" aria-hidden="true"></span>Công nghệ <span class="chip-count" data-count-for="subject-cong-nghe">0 bài</span></button>
+      </div>
+      <p class="note">Nhắc em: môn Công nghệ chỉ có bài từ Lớp 3 đến Lớp 5 thôi nhé.</p>
+
+      <p class="subject-label" id="semester-label"><strong>Chọn học kì:</strong></p>
+      <div class="chips" role="group" aria-labelledby="semester-label">
+        <button type="button" class="chip" data-semester-filter="all" aria-pressed="true"><span class="chip-dot" aria-hidden="true"></span>Cả năm học <span class="chip-count" data-count-for="semester-all">1 bài</span></button>
+        <button type="button" class="chip" data-semester-filter="1" aria-pressed="false"><span class="chip-dot" aria-hidden="true"></span>Học kì I <span class="chip-count" data-count-for="semester-1">0 bài</span></button>
+        <button type="button" class="chip" data-semester-filter="2" aria-pressed="false"><span class="chip-dot" aria-hidden="true"></span>Học kì II <span class="chip-count" data-count-for="semester-2">1 bài</span></button>
+      </div>
+      <p class="note">Mỗi bài thuộc một học kì. Em bấm vào Học kì I hoặc Học kì II để chỉ xem các bài của học kì đó nhé.</p>
+    </div>
+
+    <p class="stats-detail" id="stats-detail">Theo lựa chọn của em: <b>Tin học 1 bài</b> · <b>Công nghệ 0 bài</b> · <b>Học kì I: 0 bài</b> · <b>Học kì II: 1 bài</b></p>
+
+    <p class="result-line" id="result-line">Em có <span id="result-count">1 bài</span> để ôn tập</p>
+
+    <!-- DANH SÁCH BÀI NẰM Ở FILE assets/danh-sach-bai.js — trang tự vẽ
+         các thẻ bài từ file đó. Thầy/cô thêm bài bằng nút "Mở giao diện
+         Admin" ở cuối trang (nhập mật khẩu rồi điền biểu mẫu), KHÔNG
+         cần sửa file index.html này nữa.
+         Các thẻ bài nằm trong KHUNG LƯỚT NGANG: bấm mũi tên trái / phải
+         hai bên (hoặc vuốt ngang) để lướt qua các bài, trang không bị
+         dài ra khi có thêm nhiều bài. -->
+    <div class="carousel" id="lesson-carousel">
+      <button type="button" class="carousel-btn" id="carousel-prev" aria-label="Lướt sang trái, xem bài trước">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>
+      </button>
+      <div class="carousel-viewport" id="carousel-viewport" tabindex="0" aria-label="Danh sách bài ôn tập — lướt ngang để xem thêm bài">
+        <div class="grid" id="lesson-grid">
+          <div class="next-card" id="next-card">
+            <h3>Sắp có thêm bài mới!</h3>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="carousel-btn" id="carousel-next" aria-label="Lướt sang phải, xem bài tiếp theo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>
+      </button>
+    </div>
+    <div class="carousel-footer" id="carousel-footer">
+      <div class="carousel-dots" id="carousel-dots"></div>
+      <p class="carousel-count" id="carousel-count" aria-live="polite"></p>
+    </div>
+    <p class="carousel-hint">Bấm mũi tên hai bên — hoặc vuốt ngang trên điện thoại — để lướt qua các bài nhé.</p>
+
+    <div class="empty-state" id="empty-state">
+      Chưa tìm thấy bài nào như em chọn. Em thử chọn môn khác, lớp khác, học kì khác hoặc xóa chữ trong ô tìm kiếm nhé.
+      <br /><button type="button" id="clear-filters">Xem tất cả các bài</button>
+    </div>
+  </section>
+
+  <!-- ============ ADMIN — giao diện học sinh chỉ thấy 1 nút ở cuối trang;
+       bấm nút sẽ hiện bảng nhập mật khẩu, nhập đúng mới thấy khung Admin ============ -->
+  <div class="admin-zone">
+    <button type="button" class="admin-open-btn" id="admin-open">Admin</button>
+  </div>
+
+  <!-- Bảng yêu cầu nhập mật khẩu: chỉ hiện khi thầy/cô bấm nút ở trên -->
+  <div class="pw-panel" id="pw-panel" hidden>
+    <h3>Dành cho thầy/cô</h3>
+    <p>Thầy/cô nhập mật khẩu để mở giao diện thêm bài ôn tập mới nhé.</p>
+    <form class="pw-form" id="pw-form">
+      <input type="password" id="pw-input" placeholder="Nhập mật khẩu" autocomplete="off" aria-label="Mật khẩu giáo viên" />
+      <button type="submit" class="btn-primary">Vào giao diện Admin</button>
+      <button type="button" class="btn-ghost" id="pw-cancel">Hủy</button>
+    </form>
+    <p class="admin-status" id="pw-status" role="alert"></p>
+  </div>
+
+  <!-- ============ GIAO DIỆN ADMIN — chỉ hiện sau khi nhập đúng mật khẩu ============ -->
+  <div class="admin-panel" id="admin-panel" hidden>
+    <div class="admin-head">
+      <h3>Giao diện Admin — Thêm bài ôn tập mới</h3>
+      <button type="button" class="btn-ghost admin-close" id="admin-close">Đóng giao diện Admin</button>
+    </div>
+    <p class="admin-intro">Trước hết, thầy/cô tải file HTML của bài mới vào thư mục <strong>bai-on-tap/</strong> trên GitHub. Sau đó điền biểu mẫu dưới đây: môn, lớp và học kì chỉ cần <strong>chọn trong danh sách</strong>; đường link <strong>trang tự gắn</strong> theo tên file. Bấm “Thêm bài vào thư viện” là bài hiện ngay trong thư viện ở trên để xem trước. Khi đã ưng ý, bấm nút tải file ở cuối khung này và thay file đó lên GitHub là học sinh thấy bài mới.</p>
+
+      <form class="admin-form" id="admin-form">
+        <div class="field">
+          <label for="f-number">Số bài</label>
+          <input id="f-number" type="text" inputmode="numeric" placeholder="Ví dụ: 11" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="f-title">Tên bài</label>
+          <input id="f-title" type="text" placeholder="Ví dụ: Sử dụng máy tính an toàn" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="f-subject">Môn học</label>
+          <select id="f-subject">
+            <option value="tin-hoc">Tin học</option>
+            <option value="cong-nghe">Công nghệ</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-grade">Lớp</label>
+          <select id="f-grade">
+            <option value="1">Lớp 1</option>
+            <option value="2">Lớp 2</option>
+            <option value="3" selected>Lớp 3</option>
+            <option value="4">Lớp 4</option>
+            <option value="5">Lớp 5</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-topic">Chủ đề</label>
+          <input id="f-topic" type="text" placeholder="Ví dụ: Chủ đề 5" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="f-semester">Học kì</label>
+          <select id="f-semester">
+            <option value="1">Học kì I</option>
+            <option value="2" selected>Học kì II</option>
+          </select>
+        </div>
+        <div class="field wide">
+          <label for="f-file">Tên file HTML đã tải lên GitHub</label>
+          <input id="f-file" type="text" placeholder="Ví dụ: bai-11-su-dung-may-tinh-an-toan.html" autocomplete="off" />
+          <span class="hint">Chỉ gõ tên file (file nằm trong thư mục bai-on-tap/). Trang sẽ tự gắn link bai-on-tap/… cho thầy/cô.</span>
+        </div>
+        <div class="field wide">
+          <label for="f-thumb">Hình bìa (không bắt buộc)</label>
+          <input id="f-thumb" type="text" placeholder="Để trống = dùng hình bìa mặc định" autocomplete="off" />
+          <span class="hint">Nếu bài mới có hình bìa riêng đã tải vào thư mục assets/, gõ tên file hình ở đây, ví dụ: bai-11-thumb.jpg (nên dùng ảnh JPG để trình duyệt nào cũng hiện được).</span>
+        </div>
+        <div class="field wide">
+          <label for="f-contains">Bài gồm những phần nào?</label>
+          <input id="f-contains" type="text" value="Kiến thức cần nhớ, Thẻ nhớ lật, Câu trắc nghiệm, Trò chơi vui" autocomplete="off" />
+          <span class="hint">Các phần cách nhau bằng dấu phẩy. Trang sẽ tự chia thành từng mục trên thẻ bài.</span>
+        </div>
+        <div class="submit-row">
+          <button type="submit" class="btn-primary">Thêm bài vào thư viện</button>
+          <span class="hint">Bài sẽ hiện ngay trong thư viện ở phía trên để thầy/cô xem trước.</span>
+        </div>
+      </form>
+      <p class="admin-status" id="admin-status" role="status" aria-live="polite"></p>
+
+      <h4>Các bài đang có trong thư viện</h4>
+      <ul class="admin-list" id="admin-list"></ul>
+
+      <div class="admin-download">
+        <button type="button" class="btn-primary" id="download-data">Tải file danh-sach-bai.js đã cập nhật</button>
+        <p>Sau khi thêm (hoặc xóa) bài, bấm nút này để tải file danh sách mới, rồi lên GitHub: mở thư mục <code>assets/</code> → <strong>Add file → Upload files</strong> → chọn file <code>danh-sach-bai.js</code> vừa tải (GitHub sẽ ghi đè file cũ) → Commit. <strong>Chỉ thay đúng 1 file này</strong> là xong, không phải mở hay sửa <code>index.html</code> nữa.</p>
+      </div>
+      <p class="admin-note"><strong>Lưu ý:</strong> nút “Vào ôn tập” của mỗi bài trỏ tới file HTML trong thư mục <code>bai-on-tap/</code> trên GitHub, nên bài chỉ mở được sau khi file của bài đã được tải lên đúng thư mục đó.</p>
+  </div>
+
+  <footer>
+    <p>© 2026 | Digitalizing Education with ❤️</p>
+    <p class="footer-built">Built by NoName</p>
+  </footer>
+</main>
+
+<script src="assets/danh-sach-bai.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  /* ===== Danh sách bài: lấy từ file assets/danh-sach-bai.js =====
+     Nếu file đó lỗi hoặc trống, dùng danh sách dự phòng ngay tại đây
+     để thư viện không bao giờ bị trắng. */
+  var FALLBACK_LESSONS = [
+    {
+      number: "10",
+      title: "Bảo vệ thông tin khi dùng máy tính",
+      subject: "tin-hoc",
+      grade: "3",
+      topic: "Chủ đề 4",
+      semester: "2",
+      file: "bai-10-bao-ve-thong-tin.html",
+      thumb: "assets/bai-10-thumb.jpg",
+      contains: ["Kiến thức cần nhớ", "6 thẻ nhớ lật", "6 câu trắc nghiệm", "Trò chơi vui"],
+      keywords: "mật khẩu thông tin riêng tư an toàn"
+    }
+  ];
+  var lessons = (window.HUB_LESSONS && window.HUB_LESSONS.length) ? window.HUB_LESSONS.slice() : FALLBACK_LESSONS.slice();
+
+  var SUBJECT_LABEL = { "tin-hoc": "Tin học", "cong-nghe": "Công nghệ" };
+  var SEMESTER_LABEL = { "1": "Học kì I", "2": "Học kì II" };
+  var DEFAULT_THUMB = "assets/bai-10-thumb.jpg";
+
+  var q = document.getElementById("q");
+  var gradeSel = document.getElementById("grade");
+  var chips = Array.prototype.slice.call(document.querySelectorAll("[data-subject-filter]"));
+  var semesterChips = Array.prototype.slice.call(document.querySelectorAll("[data-semester-filter]"));
+  var grid = document.getElementById("lesson-grid");
+  var nextCard = document.getElementById("next-card");
+  var carouselViewport = document.getElementById("carousel-viewport");
+  var carouselPrev = document.getElementById("carousel-prev");
+  var carouselNext = document.getElementById("carousel-next");
+  var carouselDots = document.getElementById("carousel-dots");
+  var carouselCount = document.getElementById("carousel-count");
+  var carouselFooter = document.getElementById("carousel-footer");
+  var emptyState = document.getElementById("empty-state");
+  var resultCount = document.getElementById("result-count");
+  var clearBtn = document.getElementById("clear-filters");
+  var statTotal = document.getElementById("stat-total");
+  var statHk1 = document.getElementById("stat-hk1");
+  var statHk2 = document.getElementById("stat-hk2");
+  var statsDetail = document.getElementById("stats-detail");
+  var activeSubject = "all";
+  var activeSemester = "all";
+
+  function norm(s){ return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d"); }
+  function baiText(n){ return n + " bài"; }
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function lessonSearchText(L){
+    return [
+      SUBJECT_LABEL[L.subject] || "", "lớp " + L.grade, L.topic || "",
+      "bài " + L.number, L.title, SEMESTER_LABEL[L.semester] || "",
+      L.semester === "1" ? "hk1" : "hk2", L.keywords || ""
+    ].join(" ");
+  }
+
+  /* Vẽ một thẻ bài từ dữ liệu — thầy/cô không bao giờ phải chạm vào đoạn này */
+  function buildCard(L){
+    var card = el("article", "lesson-card");
+    card.setAttribute("data-subject", L.subject);
+    card.setAttribute("data-grade", L.grade);
+    card.setAttribute("data-semester", L.semester);
+    card.setAttribute("data-search", lessonSearchText(L));
+
+    var thumbWrap = el("div", "thumb-wrap");
+    var img = el("img", "thumb");
+    /* Hình bìa tải NGAY khi thẻ bài được vẽ (không dùng loading="lazy"):
+       ảnh lazy do JavaScript chèn vào từng bị một số trình duyệt/webview
+       không kích hoạt tải, khiến khung hình trống chỉ còn chữ alt như
+       ảnh chụp góp ý. Nếu đường dẫn hình của bài lỗi, tự lùi về hình bìa
+       mặc định dạng JPG (định dạng mọi trình duyệt đều đọc được) để
+       khung hình không bao giờ trống. */
+    img.addEventListener("error", function(){
+      if (!img.dataset.fbk) { img.dataset.fbk = "1"; img.src = DEFAULT_THUMB; }
+    });
+    img.src = L.thumb || DEFAULT_THUMB;
+    img.alt = "Hình bìa trang ôn tập Bài " + L.number + ": " + L.title;
+    img.width = 2048; img.height = 1152;
+    thumbWrap.appendChild(img);
+
+    /* Thẻ bài HÌNH CHỮ NHẬT NẰM NGANG — hai cột:
+       CỘT TRÁI: hình bìa
+       CỘT PHẢI (khối .card-content thu nhỏ, gọn): hàng nhãn môn /
+       lớp / chủ đề / học kì + tên bài ở trên, mục lục nội dung và
+       nút "Vào ôn tập" ở dưới */
+    var side = el("div", "side");
+    side.appendChild(thumbWrap);
+    card.appendChild(side);
+
+    var content = el("div", "card-content");
+
+    var head = el("div", "head");
+    var badges = el("div", "badges");
+    badges.appendChild(el("span", "badge subject-" + L.subject, SUBJECT_LABEL[L.subject] || ""));
+    badges.appendChild(el("span", "badge grade", "Lớp " + L.grade));
+    if (L.topic) badges.appendChild(el("span", "badge topic", L.topic));
+    badges.appendChild(el("span", "badge semester", SEMESTER_LABEL[L.semester] || ""));
+    head.appendChild(badges);
+    head.appendChild(el("h3", null, "Bài " + L.number + ": " + L.title));
+    content.appendChild(head);
+
+    var body = el("div", "body");
+    var ul = el("ul", "contains");
+    (L.contains || []).forEach(function(item){ ul.appendChild(el("li", null, item)); });
+    body.appendChild(ul);
+
+    var go = el("a", "go", "Vào ôn tập Bài " + L.number + " →");
+    go.href = "bai-on-tap/" + L.file;
+    body.appendChild(go);
+
+    content.appendChild(body);
+    card.appendChild(content);
+    return card;
+  }
+
+  function renderLessons(){
+    Array.prototype.slice.call(grid.querySelectorAll(".lesson-card")).forEach(function(c){ c.parentNode.removeChild(c); });
+    lessons.forEach(function(L){ grid.insertBefore(buildCard(L), nextCard); });
+    if (carouselViewport) carouselViewport.scrollLeft = 0;
+  }
+
+  /* ---------- Lướt ngang bằng mũi tên trái / phải ---------- */
+  function visibleSlides(){
+    return Array.prototype.slice.call(grid.children).filter(function(node){
+      return node.style.display !== "none";
+    });
+  }
+  function carouselStep(){
+    var slides = visibleSlides();
+    if (!slides.length) return carouselViewport ? carouselViewport.clientWidth : 320;
+    if (slides.length > 1) return slides[1].offsetLeft - slides[0].offsetLeft;
+    return slides[0].getBoundingClientRect().width + 14;
+  }
+  function carouselVisibleCount(){
+    if (!carouselViewport) return 1;
+    var step = carouselStep();
+    if (step <= 0) return 1;
+    return Math.max(1, Math.round(carouselViewport.clientWidth / step));
+  }
+  function updateCarousel(){
+    if (!carouselViewport) return;
+    var slides = visibleSlides();
+    var total = slides.length;
+    var hasOverflow = carouselViewport.scrollWidth > carouselViewport.clientWidth + 4;
+    if (carouselPrev) carouselPrev.disabled = !hasOverflow || carouselViewport.scrollLeft <= 4;
+    if (carouselNext) carouselNext.disabled = !hasOverflow || carouselViewport.scrollLeft >= carouselViewport.scrollWidth - carouselViewport.clientWidth - 4;
+    var step = carouselStep();
+    var idx = step > 0 ? Math.round(carouselViewport.scrollLeft / step) : 0;
+    if (idx < 0) idx = 0;
+    if (total && idx > total - 1) idx = total - 1;
+    if (carouselDots) {
+      carouselDots.innerHTML = "";
+      slides.forEach(function(_, i){
+        var d = el("button", "carousel-dot" + (i === idx ? " active" : ""));
+        d.type = "button";
+        d.setAttribute("aria-label", "Tới thẻ thứ " + (i + 1));
+        d.addEventListener("click", function(){
+          carouselViewport.scrollTo({ left: i * carouselStep(), behavior: "smooth" });
+        });
+        carouselDots.appendChild(d);
+      });
+      carouselDots.style.display = total > 1 ? "" : "none";
+    }
+    if (carouselCount) {
+      if (!total) {
+        carouselCount.innerHTML = "";
+      } else {
+        var vis = Math.min(carouselVisibleCount(), total);
+        var last = Math.min(idx + vis, total);
+        carouselCount.innerHTML = vis > 1
+          ? ("Đang xem <b>thẻ " + (idx + 1) + "–" + last + " / " + total + "</b>")
+          : ("Đang xem <b>thẻ " + (idx + 1) + " / " + total + "</b>");
+      }
+    }
+    if (carouselFooter) carouselFooter.style.display = total ? "" : "none";
+  }
+  function scrollCarousel(dir){
+    if (!carouselViewport) return;
+    carouselViewport.scrollBy({ left: dir * carouselStep(), behavior: "smooth" });
+  }
+  if (carouselPrev) carouselPrev.addEventListener("click", function(){ scrollCarousel(-1); });
+  if (carouselNext) carouselNext.addEventListener("click", function(){ scrollCarousel(1); });
+  if (carouselViewport) {
+    var carouselTicking = false;
+    carouselViewport.addEventListener("scroll", function(){
+      if (carouselTicking) return;
+      carouselTicking = true;
+      window.requestAnimationFrame(function(){ carouselTicking = false; updateCarousel(); });
+    }, { passive: true });
+    window.addEventListener("resize", updateCarousel);
+  }
+
+  function setCount(key, n){
+    var elm = document.querySelector('[data-count-for="' + key + '"]');
+    if (elm) elm.textContent = baiText(n);
+  }
+
+  /* Thống kê toàn thư viện: đếm trực tiếp từ các thẻ bài đang có trong trang */
+  function updateLibraryStats(cards){
+    var bySubject = { "tin-hoc": 0, "cong-nghe": 0 };
+    var bySemester = { "1": 0, "2": 0 };
+    cards.forEach(function(card){
+      var s = card.getAttribute("data-subject");
+      if (bySubject.hasOwnProperty(s)) bySubject[s]++;
+      var hk = card.getAttribute("data-semester");
+      if (bySemester.hasOwnProperty(hk)) bySemester[hk]++;
+    });
+    setCount("subject-all", cards.length);
+    setCount("subject-tin-hoc", bySubject["tin-hoc"]);
+    setCount("subject-cong-nghe", bySubject["cong-nghe"]);
+    setCount("semester-all", cards.length);
+    setCount("semester-1", bySemester["1"]);
+    setCount("semester-2", bySemester["2"]);
+    if (statTotal) statTotal.textContent = cards.length;
+    if (statHk1) statHk1.textContent = bySemester["1"];
+    if (statHk2) statHk2.textContent = bySemester["2"];
+    var factReady = document.getElementById("fact-ready");
+    if (factReady) factReady.textContent = cards.length + " bài đang sẵn sàng";
+    var factDot = document.querySelector(".quick-facts .fact .dot.sun");
+    if (factDot) factDot.textContent = cards.length;
+  }
+
+  function applyFilters(){
+    var query = norm(q.value.trim());
+    var grade = gradeSel.value;
+    var cards = Array.prototype.slice.call(grid.querySelectorAll(".lesson-card"));
+    var visible = 0;
+    var visSubject = { "tin-hoc": 0, "cong-nghe": 0 };
+    var visSemester = { "1": 0, "2": 0 };
+    cards.forEach(function(card){
+      var okSubject = activeSubject === "all" || card.getAttribute("data-subject") === activeSubject;
+      var okGrade = grade === "all" || card.getAttribute("data-grade") === grade;
+      var okSemester = activeSemester === "all" || card.getAttribute("data-semester") === activeSemester;
+      var okQuery = !query || norm(card.getAttribute("data-search") + " " + card.textContent).indexOf(query) !== -1;
+      var show = okSubject && okGrade && okSemester && okQuery;
+      card.style.display = show ? "" : "none";
+      if (show) {
+        visible++;
+        var s = card.getAttribute("data-subject");
+        if (visSubject.hasOwnProperty(s)) visSubject[s]++;
+        var hk = card.getAttribute("data-semester");
+        if (visSemester.hasOwnProperty(hk)) visSemester[hk]++;
+      }
+    });
+    if (nextCard) nextCard.style.display = (activeSubject === "all" && activeSemester === "all" && grade === "all" && !query) ? "" : "none";
+    resultCount.textContent = visible + " bài";
+    if (statsDetail) {
+      statsDetail.innerHTML = "Theo lựa chọn của em: <b>Tin học " + baiText(visSubject["tin-hoc"]) + "</b> · " +
+        "<b>Công nghệ " + baiText(visSubject["cong-nghe"]) + "</b> · " +
+        "<b>Học kì I: " + baiText(visSemester["1"]) + "</b> · " +
+        "<b>Học kì II: " + baiText(visSemester["2"]) + "</b>";
+    }
+    emptyState.classList.toggle("show", visible === 0);
+    updateLibraryStats(cards);
+    /* Sau mỗi lần lọc / tìm kiếm, khung lướt quay về bài đầu tiên
+       và cập nhật lại mũi tên, chấm chỉ vị trí theo các bài đang hiện */
+    if (carouselViewport) carouselViewport.scrollLeft = 0;
+    if (window.requestAnimationFrame) window.requestAnimationFrame(updateCarousel);
+    else updateCarousel();
+  }
+
+  function setSubject(value){
+    activeSubject = value;
+    chips.forEach(function(chip){
+      chip.setAttribute("aria-pressed", chip.getAttribute("data-subject-filter") === value ? "true" : "false");
+    });
+    applyFilters();
+  }
+
+  function setSemester(value){
+    activeSemester = value;
+    semesterChips.forEach(function(chip){
+      chip.setAttribute("aria-pressed", chip.getAttribute("data-semester-filter") === value ? "true" : "false");
+    });
+    applyFilters();
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener("click", function(){ setSubject(chip.getAttribute("data-subject-filter")); });
+  });
+  semesterChips.forEach(function(chip){
+    chip.addEventListener("click", function(){ setSemester(chip.getAttribute("data-semester-filter")); });
+  });
+  q.addEventListener("input", applyFilters);
+  gradeSel.addEventListener("change", applyFilters);
+
+  if (clearBtn) {
+    clearBtn.addEventListener("click", function(){
+      q.value = "";
+      gradeSel.value = "all";
+      activeSemester = "all";
+      semesterChips.forEach(function(chip){
+        chip.setAttribute("aria-pressed", chip.getAttribute("data-semester-filter") === "all" ? "true" : "false");
+      });
+      setSubject("all");
+      q.focus();
+    });
+  }
+
+  /* ================= GIAO DIỆN ADMIN =================
+     Giao diện học sinh chỉ thấy nút "Mở giao diện Admin" ở cuối
+     trang. Bấm nút sẽ hiện bảng yêu cầu mật khẩu của thầy/cô; nhập
+     đúng mật khẩu mới hiện khung thêm bài. Trạng thái mở khóa chỉ
+     giữ trong bộ nhớ của lần mở trang này (không lưu lại), bấm
+     "Đóng giao diện Admin" là khóa lại ngay. Bài thêm/xóa vẫn chỉ
+     thật sự đến tay học sinh khi thầy/cô thay file
+     assets/danh-sach-bai.js lên GitHub bằng tài khoản có quyền sửa
+     repo. */
+  /* Mật khẩu Admin KHÔNG lưu dạng rõ trong mã nguồn. Trang chỉ giữ
+     mã băm SHA-256 của mật khẩu; khi thầy/cô nhập mật khẩu, trang
+     băm mật khẩu vừa nhập rồi so sánh với mã băm này — khớp mới mở
+     giao diện Admin. */
+  var ADMIN_PASSWORD_HASH = "8f5b43f7c7371d352b8b793cd609cb8595f80d9fa50af39b1ccf1b94a430b92f";
+  var adminUnlocked = false;
+
+  /* Băm SHA-256 một chuỗi, trả về chuỗi hex viết thường.
+     Ưu tiên Web Crypto (crypto.subtle); nếu trình duyệt mở trang ở
+     ngữ cảnh không hỗ trợ (ví dụ mở file trực tiếp), dùng bản băm
+     thuần JavaScript dự phòng ở dưới để việc kiểm tra vẫn chạy. */
+  function sha256Hex(text){
+    if (window.crypto && window.crypto.subtle && window.isSecureContext) {
+      var data = new TextEncoder().encode(text);
+      return window.crypto.subtle.digest("SHA-256", data).then(function(buf){
+        var bytes = new Uint8Array(buf);
+        var hex = "";
+        for (var i = 0; i < bytes.length; i++) {
+          hex += ("0" + bytes[i].toString(16)).slice(-2);
+        }
+        return hex;
+      });
+    }
+    return Promise.resolve(sha256HexFallback(text));
+  }
+
+  /* Bản băm SHA-256 thuần JavaScript (chỉ dùng khi không có Web Crypto) */
+  function sha256HexFallback(ascii){
+    ascii = unescape(encodeURIComponent(ascii));
+    function rr(v, a){ return (v >>> a) | (v << (32 - a)); }
+    var maxWord = Math.pow(2, 32);
+    var i, j;
+    var result = "";
+    var words = [];
+    var asciiBitLength = ascii.length * 8;
+    var hash = sha256HexFallback.h = sha256HexFallback.h || [];
+    var k = sha256HexFallback.k = sha256HexFallback.k || [];
+    var primeCounter = k.length;
+    var isComposite = {};
+    for (var candidate = 2; primeCounter < 64; candidate++) {
+      if (!isComposite[candidate]) {
+        for (i = 0; i < 313; i += candidate) { isComposite[i] = candidate; }
+        hash[primeCounter] = (Math.pow(candidate, .5) * maxWord) | 0;
+        k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+      }
+    }
+    ascii += "\x80";
+    while (ascii.length % 64 - 56) ascii += "\x00";
+    for (i = 0; i < ascii.length; i++) {
+      j = ascii.charCodeAt(i);
+      if (j >> 8) return sha256HexFallback(unescape(encodeURIComponent(ascii)));
+      words[i >> 2] |= j << ((3 - i) % 4) * 8;
+    }
+    words[words.length] = ((asciiBitLength / maxWord) | 0);
+    words[words.length] = asciiBitLength;
+    for (j = 0; j < words.length;) {
+      var w = words.slice(j, j += 16);
+      var oldHash = hash;
+      hash = hash.slice(0, 8);
+      for (i = 0; i < 64; i++) {
+        var w15 = w[i - 15], w2 = w[i - 2];
+        var a = hash[0], e = hash[4];
+        var temp1 = hash[7]
+          + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25))
+          + ((e & hash[5]) ^ ((~e) & hash[6]))
+          + k[i]
+          + (w[i] = (i < 16) ? w[i] : (
+              w[i - 16]
+              + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3))
+              + w[i - 7]
+              + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))
+            ) | 0);
+        var temp2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22))
+          + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+        hash = [(temp1 + temp2) | 0].concat(hash);
+        hash[4] = (hash[4] + temp1) | 0;
+      }
+      for (i = 0; i < 8; i++) { hash[i] = (hash[i] + oldHash[i]) | 0; }
+    }
+    for (i = 0; i < 8; i++) {
+      for (j = 3; j + 1; j--) {
+        var b = (hash[i] >> (j * 8)) & 255;
+        result += ((b < 16) ? "0" : "") + b.toString(16);
+      }
+    }
+    return result;
+  }
+  var adminPanel = document.getElementById("admin-panel");
+  var pwPanel = document.getElementById("pw-panel");
+  var pwForm = document.getElementById("pw-form");
+  var pwInput = document.getElementById("pw-input");
+  var pwStatus = document.getElementById("pw-status");
+
+  function setPwStatus(msg){
+    pwStatus.textContent = msg || "";
+    pwStatus.classList.toggle("error", !!msg);
+  }
+
+  function showAdmin(){
+    pwPanel.hidden = true;
+    adminPanel.hidden = false;
+    renderAdminList();
+    adminPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  document.getElementById("admin-open").addEventListener("click", function(){
+    if (adminUnlocked) { showAdmin(); return; }
+    adminPanel.hidden = true;
+    pwPanel.hidden = false;
+    pwPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+    pwInput.focus();
+  });
+
+  pwForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var entered = pwInput.value;
+    if (!entered) {
+      setPwStatus("Thầy/cô nhập mật khẩu rồi bấm “Vào giao diện Admin” nhé.");
+      pwInput.focus();
+      return;
+    }
+    setPwStatus("");
+    /* Băm mật khẩu vừa nhập rồi so sánh với mã băm đã lưu — trang
+       không giữ mật khẩu dạng rõ ở bất cứ đâu. */
+    sha256Hex(entered).then(function(hex){
+      if (hex === ADMIN_PASSWORD_HASH) {
+        adminUnlocked = true;
+        setPwStatus("");
+        pwInput.value = "";
+        showAdmin();
+      } else {
+        setPwStatus("Mật khẩu chưa đúng. Thầy/cô kiểm tra lại rồi nhập lại nhé.");
+        pwInput.value = "";
+        pwInput.focus();
+      }
+    }).catch(function(){
+      setPwStatus("Trình duyệt chưa kiểm tra được mật khẩu. Thầy/cô thử lại nhé.");
+    });
+  });
+
+  document.getElementById("pw-cancel").addEventListener("click", function(){
+    pwPanel.hidden = true;
+    setPwStatus("");
+    pwInput.value = "";
+  });
+
+  document.getElementById("admin-close").addEventListener("click", function(){
+    adminPanel.hidden = true;
+    adminUnlocked = false;
+    document.getElementById("admin-open").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  /* ----- Biểu mẫu thêm bài ----- */
+  var form = document.getElementById("admin-form");
+  var status = document.getElementById("admin-status");
+  var adminList = document.getElementById("admin-list");
+
+  function setStatus(msg, isError){
+    status.textContent = msg || "";
+    status.classList.toggle("error", !!isError);
+  }
+
+  function renderAdminList(){
+    if (!adminList) return;
+    adminList.innerHTML = "";
+    lessons.forEach(function(L, idx){
+      var li = el("li");
+      var main = el("span");
+      main.appendChild(el("span", "a-title", "Bài " + L.number + ": " + L.title));
+      main.appendChild(document.createElement("br"));
+      main.appendChild(el("span", "a-meta",
+        (SUBJECT_LABEL[L.subject] || "") + " · Lớp " + L.grade + " · " + (SEMESTER_LABEL[L.semester] || "") +
+        " · bai-on-tap/" + L.file));
+      li.appendChild(main);
+      var del = el("button", "a-del", "Xóa");
+      del.type = "button";
+      del.addEventListener("click", function(){
+        lessons.splice(idx, 1);
+        renderLessons();
+        applyFilters();
+        renderAdminList();
+        setStatus("Đã xóa “Bài " + L.number + ": " + L.title + "” khỏi danh sách. Nhớ bấm nút tải file danh-sach-bai.js và thay lên GitHub nhé.");
+      });
+      li.appendChild(del);
+      adminList.appendChild(li);
+    });
+    if (!lessons.length) {
+      adminList.appendChild(el("li", null, "Chưa có bài nào trong thư viện."));
+    }
+  }
+
+  function cleanFileName(raw){
+    var f = (raw || "").trim();
+    f = f.replace(/^bai-on-tap\//i, "").replace(/^\//, "");
+    if (f && !/\.html?$/i.test(f)) f += ".html";
+    return f;
+  }
+
+  if (form) form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var number = document.getElementById("f-number").value.trim();
+    var title = document.getElementById("f-title").value.trim();
+    var subject = document.getElementById("f-subject").value;
+    var grade = document.getElementById("f-grade").value;
+    var topic = document.getElementById("f-topic").value.trim();
+    var semester = document.getElementById("f-semester").value;
+    var file = cleanFileName(document.getElementById("f-file").value);
+    var thumbRaw = document.getElementById("f-thumb").value.trim();
+    var containsRaw = document.getElementById("f-contains").value;
+
+    if (!number || !title || !file) {
+      setStatus("Thầy/cô điền đủ Số bài, Tên bài và Tên file HTML đã tải lên GitHub nhé.", true);
+      return;
+    }
+    if (subject === "cong-nghe" && (grade === "1" || grade === "2")) {
+      setStatus("Môn Công nghệ chỉ có từ Lớp 3 đến Lớp 5. Thầy/cô chọn lại lớp nhé.", true);
+      return;
+    }
+    var dup = lessons.some(function(L){ return L.file === file; });
+    if (dup) {
+      setStatus("File “" + file + "” đã có trong thư viện rồi. Thầy/cô kiểm tra lại tên file nhé.", true);
+      return;
+    }
+    var contains = containsRaw.split(",").map(function(s){ return s.trim(); }).filter(Boolean);
+    if (!contains.length) contains = ["Kiến thức cần nhớ", "Thẻ nhớ lật", "Câu trắc nghiệm", "Trò chơi vui"];
+
+    lessons.push({
+      number: number,
+      title: title,
+      subject: subject,
+      grade: grade,
+      topic: topic,
+      semester: semester,
+      file: file,
+      thumb: thumbRaw ? ("assets/" + thumbRaw.replace(/^assets\//i, "")) : DEFAULT_THUMB,
+      contains: contains,
+      keywords: ""
+    });
+    renderLessons();
+    applyFilters();
+    renderAdminList();
+    setStatus("Đã thêm “Bài " + number + ": " + title + "” vào thư viện (xem ở phía trên). Để học sinh thấy bài mới, thầy/cô bấm nút “Tải file danh-sach-bai.js đã cập nhật” ở dưới và thay file đó lên GitHub nhé.");
+    form.reset();
+    document.getElementById("f-grade").value = "3";
+    document.getElementById("f-semester").value = "2";
+    document.getElementById("f-contains").value = "Kiến thức cần nhớ, Thẻ nhớ lật, Câu trắc nghiệm, Trò chơi vui";
+    document.getElementById("thu-vien").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  /* ----- Tải file danh sách đã cập nhật để thay lên GitHub ----- */
+  var downloadBtn = document.getElementById("download-data");
+  if (downloadBtn) downloadBtn.addEventListener("click", function(){
+    var header = "/* Danh sách bài ôn tập của thư viện — file này do giao diện Admin trên trang sinh ra.\n" +
+      "   Thầy/cô chỉ cần thay file này vào thư mục assets/ trên GitHub, không cần sửa tay. */\n";
+    var content = header + "window.HUB_LESSONS = " + JSON.stringify(lessons, null, 2) + ";\n";
+    var blob = new Blob([content], { type: "text/javascript;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "danh-sach-bai.js";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+    setStatus("Đã tải file danh-sach-bai.js. Thầy/cô lên GitHub → thư mục assets/ → Upload files → chọn file vừa tải để ghi đè → Commit là xong.");
+  });
+
+  renderLessons();
+  applyFilters();
+  /* Cho giao diện giáo viên gọi lại sau khi gắn / gỡ bài */
+  window.HubRefresh = applyFilters;
+})();
+</script>
+
+</body>
+</html>

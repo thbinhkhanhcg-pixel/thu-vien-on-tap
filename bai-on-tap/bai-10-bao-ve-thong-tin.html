@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Bài 10: Bảo vệ thông tin khi dùng máy tính — Ôn tập Tin học lớp 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4faf4; --surface:#ffffff; --surface2:#eef7ee;
+  --ink:#17301f; --muted:#5b6f5f; --line:#d9e8d9;
+  --green:#149a4a; --green-d:#0b6e33; --green-soft:#dff3e2;
+  --pink:#e94e7a; --pink-soft:#ffe3ec;
+  --yellow:#ffc531; --yellow-soft:#fff3c4;
+  --blue:#1f8fd1; --blue-soft:#d9efff;
+  --orange:#f26d21; --orange-soft:#ffe7d6;
+  --red:#d93636; --red-soft:#ffe1e1;
+  --radius:20px;
+  --shadow:0 10px 30px rgba(20,80,40,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0e1a12; --surface:#18281c; --surface2:#1f3324;
+    --ink:#ecf6ed; --muted:#a9bfac; --line:#2c4632;
+    --green-soft:#1e3d28; --pink-soft:#3d2330; --yellow-soft:#3d3416;
+    --blue-soft:#1c3448; --orange-soft:#3d2a1a; --red-soft:#3d2020;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important; transition:none!important} }
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.6}
+h1,h2,h3{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;line-height:1.15;margin:0}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+button{font-family:inherit;cursor:pointer;min-height:48px}
+
+/* TOP NAV */
+.topnav{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topnav-in{display:flex;align-items:center;gap:8px;padding:10px 0;overflow-x:auto;scrollbar-width:none}
+.topnav-in::-webkit-scrollbar{display:none}
+.brand{display:flex;align-items:center;gap:9px;font-family:"Baloo 2";font-weight:800;font-size:18px;white-space:nowrap;margin-right:6px}
+.shield{width:36px;height:36px;flex:0 0 36px;background:var(--green);border-radius:11px;display:grid;place-items:center;color:#fff}
+.navlinks{display:flex;gap:8px;margin-left:auto}
+.navlinks a{text-decoration:none;font-weight:700;font-size:15px;padding:10px 14px;border-radius:999px;background:var(--surface);border:1.5px solid var(--line);white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+.navlinks a:hover{border-color:var(--green);color:var(--green-d)}
+
+/* HERO */
+.hero{padding:28px 0 8px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--yellow-soft);border:1.5px solid var(--yellow);color:#7a5b00;font-weight:800;font-size:14px;padding:7px 13px;border-radius:999px}
+@media (prefers-color-scheme: dark){ .badge{color:var(--yellow)} }
+.hero h1{font-size:clamp(34px,5.2vw,54px);font-weight:800;margin:14px 0 10px;letter-spacing:-.01em}
+.hero h1 .hl{color:var(--green)}
+.hero p.lead{font-size:19px;color:var(--muted);margin:0 0 16px;max-width:34em}
+.question-bubble{background:var(--surface);border:2px solid var(--blue);border-radius:18px;padding:16px 18px;position:relative;margin:18px 0;box-shadow:var(--shadow)}
+.question-bubble::before{content:"Câu hỏi gợi nhớ";position:absolute;top:-13px;left:16px;background:var(--blue);color:#fff;font-weight:800;font-size:13px;padding:3px 10px;border-radius:999px}
+.question-bubble p{margin:4px 0 0;font-size:18px;font-weight:600}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-weight:800;font-size:17px;padding:13px 22px;border-radius:999px;border:2px solid transparent;min-height:52px}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:var(--green-d)}
+.btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--pink);color:var(--pink)}
+.hero-img{border-radius:26px;overflow:hidden;border:4px solid var(--surface);box-shadow:var(--shadow);background:var(--surface2)}
+.hero-img img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/10}
+.hero-caption{font-size:14px;color:var(--muted);text-align:center;margin-top:10px}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 6px}
+.stat{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:14px 10px;text-align:center}
+.stat b{display:block;font-family:"Baloo 2";font-size:28px;line-height:1}
+.stat span{font-size:14px;color:var(--muted);font-weight:600}
+.stat:nth-child(1) b{color:var(--green)} .stat:nth-child(2) b{color:var(--pink)}
+.stat:nth-child(3) b{color:var(--blue)} .stat:nth-child(4) b{color:var(--orange)}
+
+/* SECTIONS */
+section{padding:34px 0 6px}
+.sec-head{margin-bottom:18px}
+.sec-head .num{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;color:#fff;font-family:"Baloo 2";font-weight:800;font-size:19px;margin-bottom:10px}
+.sec-head h2{font-size:clamp(26px,3.6vw,36px);font-weight:800}
+.sec-head p{color:var(--muted);margin:6px 0 0;font-size:17px;max-width:42em}
+
+/* KNOWLEDGE CARDS */
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.kcard{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.kcard-top{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
+.kicon{width:52px;height:52px;flex:0 0 52px;border-radius:15px;display:grid;place-items:center;font-size:26px}
+.kcard h3{font-size:22px;font-weight:800;padding-top:2px}
+.kcard h3 small{display:block;font-family:"Be Vietnam Pro";font-size:14px;color:var(--muted);font-weight:600;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{font-weight:700;font-size:15px;padding:8px 12px;border-radius:999px;background:var(--surface2);border:1.5px solid var(--line)}
+.chip.hot{background:var(--pink-soft);border-color:#f5b8cb}
+.two-ways{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.way{border-radius:14px;padding:14px;border:1.5px dashed}
+.way b{display:block;font-size:17px;margin-bottom:4px}
+.way p{margin:0;font-size:15px;color:var(--muted)}
+.way.usb{background:var(--blue-soft);border-color:var(--blue)}
+.way.net{background:var(--green-soft);border-color:var(--green)}
+.warn-list,.protect-list{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
+.warn-list li{display:flex;gap:10px;align-items:flex-start;background:var(--red-soft);border-radius:12px;padding:11px 13px;font-weight:600;font-size:16px}
+.protect-list li{display:flex;gap:12px;align-items:flex-start}
+.pnum{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-family:"Baloo 2";font-weight:800;font-size:18px;margin-top:2px}
+.protect-list b{display:block;font-size:17px}
+.protect-list span{color:var(--muted);font-size:15px}
+
+/* FLASHCARDS */
+.flash-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.flash-tools p{margin:0;color:var(--muted);font-weight:600}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.flash{perspective:900px;height:190px;background:none;border:none;padding:0;text-align:left;display:block;width:100%}
+.flash-inner{display:block;position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flash.flipped .flash-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;border:2px solid}
+.face.front{background:var(--surface);border-color:var(--line)}
+.face.back{background:var(--green);border-color:var(--green-d);color:#fff;transform:rotateY(180deg)}
+.face .tag{font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;opacity:.75}
+.face .q{font-family:"Baloo 2";font-weight:700;font-size:20px;line-height:1.3}
+.face .a{font-size:17px;font-weight:600;line-height:1.45}
+.face .hint{font-size:13px;font-weight:700;opacity:.7}
+.flash:nth-child(2) .face.back{background:var(--pink);border-color:#c2335c}
+.flash:nth-child(3) .face.back{background:var(--blue);border-color:#146a9e}
+.flash:nth-child(4) .face.back{background:var(--orange);border-color:#b34e12}
+.flash:nth-child(5) .face.back{background:#7a4fd0;border-color:#5a36a3}
+.flash:nth-child(6) .face.back{background:#0e9488;border-color:#0a6e66}
+
+/* QUIZ */
+.quiz-box{background:var(--surface);border:1.5px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:24px}
+.quiz-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.quiz-meta b{font-family:"Baloo 2";font-size:18px}
+.score-pill{background:var(--yellow-soft);border:1.5px solid var(--yellow);font-weight:800;padding:6px 13px;border-radius:999px;font-size:15px}
+.progress{height:12px;background:var(--surface2);border-radius:999px;overflow:hidden;border:1px solid var(--line);margin:10px 0 20px}
+.progress i{display:block;height:100%;background:var(--green);width:0;transition:width .4s;border-radius:999px}
+.quiz-q{font-family:"Baloo 2";font-size:clamp(21px,3vw,26px);font-weight:700;line-height:1.35;margin:0 0 16px}
+.opts{display:grid;gap:11px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:var(--surface2);border:2px solid var(--line);border-radius:15px;padding:14px 16px;font-size:17px;font-weight:600;color:var(--ink)}
+.opt .letter{flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:var(--surface);border:2px solid var(--line);display:grid;place-items:center;font-family:"Baloo 2";font-weight:800}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.correct{border-color:var(--green);background:var(--green-soft)}
+.opt.correct .letter{background:var(--green);color:#fff;border-color:var(--green)}
+.opt.wrong{border-color:var(--red);background:var(--red-soft)}
+.opt.wrong .letter{background:var(--red);color:#fff;border-color:var(--red)}
+.opt:disabled{cursor:default;opacity:1}
+.feedback{border-radius:15px;padding:15px 17px;margin-top:16px;font-size:16px;display:none}
+.feedback.show{display:block}
+.feedback.good{background:var(--green-soft);border:1.5px solid var(--green)}
+.feedback.bad{background:var(--red-soft);border:1.5px solid var(--red)}
+.feedback b{display:block;font-size:17px;margin-bottom:3px}
+.quiz-actions{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.btn-next{background:var(--blue);color:#fff;display:none}
+.btn-next.show{display:inline-flex}
+.result{text-align:center;padding:10px 0 4px;display:none}
+.result.show{display:block}
+.stars{font-size:44px;letter-spacing:6px;line-height:1;margin:8px 0}
+.result h3{font-size:28px;margin-bottom:6px}
+.result p{color:var(--muted);margin:0 auto 16px;max-width:32em}
+
+/* GAME */
+.game-score{display:inline-flex;background:var(--blue-soft);border:1.5px solid var(--blue);font-weight:800;padding:7px 14px;border-radius:999px;margin-bottom:14px}
+.ggrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gcard{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.gcard p{margin:0 0 14px;font-weight:700;font-size:17px;line-height:1.45;min-height:50px}
+.gbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gbtn{border-radius:13px;border:2px solid var(--line);background:var(--surface2);font-weight:800;font-size:16px;padding:12px 8px;color:var(--ink)}
+.gbtn.yes:hover{border-color:var(--green)} .gbtn.no:hover{border-color:var(--red)}
+.gbtn.picked-good{border-color:var(--green);background:var(--green-soft)}
+.gbtn.picked-bad{border-color:var(--red);background:var(--red-soft)}
+.gnote{margin-top:11px;font-size:15px;font-weight:600;display:none;border-radius:10px;padding:9px 11px}
+.gnote.show{display:block}
+.gnote.good{background:var(--green-soft)} .gnote.bad{background:var(--red-soft)}
+.ganswer{display:none;margin:12px 0 0;font-size:15px;font-weight:600;background:var(--yellow-soft);border-radius:10px;padding:9px 11px}
+.quiz-static{margin-top:16px;background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:20px 22px}
+.quiz-static h3{font-size:21px;margin-bottom:10px}
+.quiz-static ol{margin:0;padding-left:22px;display:grid;gap:14px}
+.quiz-static li b{display:block;font-size:16px}
+.quiz-static li span{color:var(--muted);font-size:15px}
+.quiz-static li .ans{color:var(--green-d);font-weight:700}
+.game-done{display:none;margin-top:16px;background:var(--yellow-soft);border:2px solid var(--yellow);border-radius:16px;padding:16px 18px;font-weight:700;font-size:17px;text-align:center}
+.game-done.show{display:block}
+
+/* FINAL */
+.final{margin:36px 0 10px;background:var(--green);border-radius:26px;color:#fff;padding:30px 26px;box-shadow:var(--shadow)}
+.final h2{font-size:clamp(26px,4vw,38px);margin-bottom:8px}
+.final p{margin:0 0 18px;font-size:18px;opacity:.95;max-width:38em}
+.checks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.checks li{display:flex;gap:11px;align-items:flex-start;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.35);border-radius:13px;padding:12px 14px;font-weight:600;font-size:16px}
+.checks .tick{flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--green-d);display:grid;place-items:center;font-weight:900;font-size:15px;margin-top:1px}
+footer{padding:26px 0 40px;color:var(--muted);font-size:14px;text-align:center}
+footer b{color:var(--ink)}
+
+@media (max-width:820px){
+  .topnav-in{flex-wrap:nowrap;overflow-x:auto}
+  .navlinks{margin-left:auto;flex-wrap:nowrap}
+  .navlinks a{padding:9px 11px;font-size:14px}
+  .hero-grid{grid-template-columns:1fr}
+  .kgrid,.ggrid,.checks{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .brand span{display:none}
+}
+@media (max-width:520px){
+  .fgrid{grid-template-columns:1fr}
+  .flash{height:160px}
+  .two-ways{grid-template-columns:1fr}
+  body{font-size:16px}
+  .quiz-box{padding:18px}
+}
+</style>
+<noscript><style>
+/* Khi JavaScript không chạy (ví dụ mở file tải về trong trình xem trước):
+   hiện cả hai mặt thẻ nhớ và đáp án đúng của trò chơi để vẫn đọc được nội dung */
+.flash{height:auto}
+.flash-inner{transform:none!important}
+.face{position:static;backface-visibility:visible;-webkit-backface-visibility:visible;margin-bottom:8px;min-height:120px}
+.face.back{transform:none}
+.ganswer{display:block}
+</style></noscript>
+</head>
+<body>
+
+<header class="topnav">
+  <div class="wrap topnav-in">
+    <div class="brand"><span class="shield" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" fill="currentColor" opacity=".28"/><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" stroke="currentColor" stroke-width="1.8"/><rect x="9" y="10.5" width="6" height="5" rx="1" fill="currentColor"/></svg></span><span>Ôn tập Bài 10</span></div>
+    <nav class="navlinks" aria-label="Mục lục">
+      <a href="#kien-thuc">Kiến thức</a>
+      <a href="#the-nho">Thẻ nhớ</a>
+      <a href="#trac-nghiem">Trắc nghiệm</a>
+      <a href="#tro-choi">Trò chơi</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="badge">Tin học · Lớp 3 · Chủ đề 4: Đạo đức, pháp luật và văn hoá trong môi trường số</span>
+        <h1>Bài 10: <span class="hl">Bảo vệ thông tin</span> khi dùng máy tính</h1>
+        <p class="lead">Cùng ôn lại những điều quan trọng nhất của bài học: máy tính lưu những thông tin gì, thông tin được trao đổi bằng cách nào, và em cần làm gì để giữ an toàn.</p>
+        <div class="question-bubble">
+          <p>Kẻ trộm có thể đột nhập vào nhà để lấy trộm đồ. Vậy người xấu có thể lấy trộm thông tin trong máy tính của em không?</p>
+        </div>
+        <p style="margin:0;color:var(--muted);font-weight:600">Câu trả lời là <b style="color:var(--red)">CÓ</b> — nếu em không biết cách bảo vệ. Học xong bài này, em sẽ biết cách giữ thông tin thật an toàn!</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#kien-thuc">Ôn kiến thức ↓</a>
+          <a class="btn btn-ghost" href="#trac-nghiem">Làm trắc nghiệm ngay</a>
+        </div>
+      </div>
+      <div>
+        <div class="hero-img"><img src="assets/hero.webp" alt="Hai bạn học sinh lớp 3 đứng cạnh bạn máy tính thân thiện cầm chiếc khiên xanh có ổ khóa vàng, trước ngôi nhà và chiếc laptop"></div>
+        <p class="hero-caption">Bạn Máy Tính và chiếc khiên bảo vệ — người bạn đồng hành của em trong bài học này.</p>
+      </div>
+    </div>
+
+    <div class="stats" aria-label="Nội dung ôn tập">
+      <div class="stat"><b>4</b><span>kiến thức trọng tâm</span></div>
+      <div class="stat"><b>6</b><span>thẻ nhớ lật mở</span></div>
+      <div class="stat"><b>6</b><span>câu trắc nghiệm</span></div>
+      <div class="stat"><b>6</b><span>tình huống trò chơi</span></div>
+    </div>
+  </div>
+
+  <!-- KNOWLEDGE -->
+  <section id="kien-thuc">
+    <div class="sec-head">
+      <span class="num" style="background:var(--green)">1</span>
+      <h2>Kiến thức cần nhớ</h2>
+      <p>Bốn ý quan trọng nhất trong Bài 10 (SGK trang 46–49). Em đọc kỹ từng ô nhé!</p>
+    </div>
+    <div class="kgrid">
+      <article class="kcard">
+        <div class="kcard-top">
+          <div class="kicon" style="background:var(--pink-soft)">🗂️</div>
+          <h3>Thông tin được lưu trong máy tính<small>Máy tính nhớ rất nhiều điều về em và gia đình</small></h3>
+        </div>
+        <div class="chips">
+          <span class="chip hot">Họ tên</span><span class="chip hot">Địa chỉ nhà</span><span class="chip hot">Ngày sinh</span>
+          <span class="chip hot">Mật khẩu</span><span class="chip hot">Số điện thoại</span><span class="chip hot">Ảnh &amp; video</span>
+          <span class="chip hot">Giọng nói</span><span class="chip hot">Thông tin thẻ ngân hàng của bố mẹ</span>
+        </div>
+        <p style="margin:12px 0 0;color:var(--muted);font-size:15px">Đây là những <b>thông tin riêng</b> của cá nhân và gia đình em cần giữ kín, không chia sẻ rộng rãi.</p>
+      </article>
+
+      <article class="kcard">
+        <div class="kcard-top">
+          <div class="kicon" style="background:var(--blue-soft)">🔀</div>
+          <h3>Hai cách trao đổi thông tin<small>Thông tin đi từ máy này sang máy khác bằng 2 đường</small></h3>
+        </div>
+        <div class="two-ways">
+          <div class="way usb"><b>💾 Qua thiết bị nhớ</b><p>Dùng USB, thẻ nhớ để chép và mang tệp đi nơi khác.</p></div>
+          <div class="way net"><b>🌐 Qua Internet</b><p>Gửi thư điện tử, nhắn tin, chia sẻ tệp qua mạng.</p></div>
+        </div>
+        <p style="margin:12px 0 0;color:var(--muted);font-size:15px">Vì thông tin đi được ra ngoài, em càng cần cẩn thận với những gì mình gửi đi.</p>
+      </article>
+
+      <article class="kcard">
+        <div class="kcard-top">
+          <div class="kicon" style="background:var(--red-soft)">⚠️</div>
+          <h3>Nếu thông tin rơi vào tay kẻ xấu<small>Kẻ xấu có thể lợi dụng thông tin của em để:</small></h3>
+        </div>
+        <ul class="warn-list">
+          <li><span>•</span> Đăng tin xấu, nói xấu em và gia đình</li>
+          <li><span>•</span> Dụ dỗ, đe dọa, bắt nạt em</li>
+          <li><span>•</span> Lừa đảo, tống tiền gia đình em</li>
+        </ul>
+      </article>
+
+      <article class="kcard">
+        <div class="kcard-top">
+          <div class="kicon" style="background:var(--green-soft)">🛡️</div>
+          <h3>3 việc em cần nhớ để bảo vệ thông tin</h3>
+        </div>
+        <ul class="protect-list">
+          <li><span class="pnum">1</span><div><b>Không cho người lạ tên và địa chỉ</b><span>Người lạ hỏi thông tin của em hay gia đình — em không trả lời và báo cho người lớn.</span></div></li>
+          <li><span class="pnum">2</span><div><b>Không gửi, không nhận tệp từ người lạ</b><span>Chỉ trao đổi tệp với người quen biết, khi được người lớn đồng ý.</span></div></li>
+          <li><span class="pnum">3</span><div><b>Bảo vệ mật khẩu</b><span>Giữ mật khẩu bí mật, không nói cho bất kỳ ai, kể cả bạn thân.</span></div></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- FLASHCARDS -->
+  <section id="the-nho">
+    <div class="sec-head">
+      <span class="num" style="background:var(--pink)">2</span>
+      <h2>Thẻ nhớ — chạm để lật</h2>
+      <p>Đọc câu hỏi, tự trả lời trong đầu, rồi chạm vào thẻ để kiểm tra đáp án.</p>
+    </div>
+    <div class="flash-tools">
+      <button class="btn btn-ghost" id="flipAllBtn" type="button" style="min-height:46px;padding:10px 18px;font-size:15px">Lật tất cả thẻ</button>
+      <p id="flipCount">Đã lật 0 / 6 thẻ</p>
+    </div>
+    <div class="fgrid" id="fgrid">
+      <button type="button" class="flash" aria-label="Thẻ nhớ 1: Máy tính có thể lưu trữ những thông tin gì của em?"><span class="flash-inner"><span class="face front"><span class="tag">Thẻ 1 · Câu hỏi</span><span class="q">Máy tính có thể lưu trữ những thông tin gì của em?</span><span class="hint">Chạm để xem đáp án ↻</span></span><span class="face back"><span class="tag">Đáp án</span><span class="a">Họ tên, địa chỉ, ngày sinh, mật khẩu, số điện thoại, ảnh, video và giọng nói.</span><span class="hint">Chạm để lật lại ↻</span></span></span></button>
+      <button type="button" class="flash" aria-label="Thẻ nhớ 2: Thông tin được trao đổi bằng hai cách nào?"><span class="flash-inner"><span class="face front"><span class="tag">Thẻ 2 · Câu hỏi</span><span class="q">Thông tin được trao đổi bằng hai cách nào?</span><span class="hint">Chạm để xem đáp án ↻</span></span><span class="face back"><span class="tag">Đáp án</span><span class="a">Qua thiết bị nhớ (USB, thẻ nhớ) và qua Internet.</span><span class="hint">Chạm để lật lại ↻</span></span></span></button>
+      <button type="button" class="flash" aria-label="Thẻ nhớ 3: Kẻ xấu có thể làm gì nếu có thông tin của em?"><span class="flash-inner"><span class="face front"><span class="tag">Thẻ 3 · Câu hỏi</span><span class="q">Kẻ xấu có thể làm gì nếu có thông tin của em?</span><span class="hint">Chạm để xem đáp án ↻</span></span><span class="face back"><span class="tag">Đáp án</span><span class="a">Đăng tin xấu, dụ dỗ, đe dọa, bắt nạt, lừa đảo và tống tiền gia đình em.</span><span class="hint">Chạm để lật lại ↻</span></span></span></button>
+      <button type="button" class="flash" aria-label="Thẻ nhớ 4: Người lạ hỏi tên và địa chỉ nhà, em làm gì?"><span class="flash-inner"><span class="face front"><span class="tag">Thẻ 4 · Câu hỏi</span><span class="q">Người lạ hỏi tên và địa chỉ nhà, em làm gì?</span><span class="hint">Chạm để xem đáp án ↻</span></span><span class="face back"><span class="tag">Đáp án</span><span class="a">Không trả lời, không cung cấp — và báo ngay cho bố mẹ hoặc thầy cô.</span><span class="hint">Chạm để lật lại ↻</span></span></span></button>
+      <button type="button" class="flash" aria-label="Thẻ nhớ 5: Em có nên nhận tệp từ người không quen biết không?"><span class="flash-inner"><span class="face front"><span class="tag">Thẻ 5 · Câu hỏi</span><span class="q">Em có nên nhận tệp từ người không quen biết không?</span><span class="hint">Chạm để xem đáp án ↻</span></span><span class="face back"><span class="tag">Đáp án</span><span class="a">Không nên! Chỉ gửi và nhận tệp với người quen, khi được người lớn đồng ý.</span><span class="hint">Chạm để lật lại ↻</span></span></span></button>
+      <button type="button" class="flash" aria-label="Thẻ nhớ 6: Mật khẩu cần được giữ như thế nào?"><span class="flash-inner"><span class="face front"><span class="tag">Thẻ 6 · Câu hỏi</span><span class="q">Mật khẩu cần được giữ như thế nào?</span><span class="hint">Chạm để xem đáp án ↻</span></span><span class="face back"><span class="tag">Đáp án</span><span class="a">Giữ bí mật tuyệt đối — không nói cho bất kỳ ai, kể cả bạn thân.</span><span class="hint">Chạm để lật lại ↻</span></span></span></button>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="trac-nghiem">
+    <div class="sec-head">
+      <span class="num" style="background:var(--blue)">3</span>
+      <h2>Trắc nghiệm vui — tự kiểm tra</h2>
+      <p>6 câu hỏi bám sát sách giáo khoa. Chọn đáp án, xem giải thích rồi sang câu tiếp theo nhé!</p>
+    </div>
+    <div class="quiz-box">
+      <div id="quizPlay">
+        <div class="quiz-meta"><b id="qStep">Câu 1 / 6</b><span class="score-pill">⭐ Điểm: <span id="qScore">0</span></span></div>
+        <div class="progress"><i id="qBar"></i></div>
+        <p class="quiz-q" id="qText">Em KHÔNG nên chia sẻ rộng rãi trên Internet thông tin nào?</p>
+        <div class="opts" id="qOpts">
+          <button type="button" class="opt"><span class="letter">A</span><span>Màu sắc em yêu thích</span></button>
+          <button type="button" class="opt"><span class="letter">B</span><span>Họ tên, địa chỉ và số điện thoại của em và gia đình</span></button>
+          <button type="button" class="opt"><span class="letter">C</span><span>Tên một bài hát em thích</span></button>
+        </div>
+        <div class="feedback" id="qFeedback" role="status"></div>
+        <div class="quiz-actions">
+          <button class="btn btn-next" id="qNext" type="button">Câu tiếp theo →</button>
+        </div>
+      </div>
+      <div class="result" id="quizResult">
+        <div class="stars" id="rStars">⭐⭐⭐</div>
+        <h3 id="rTitle">Hoàn thành!</h3>
+        <p id="rText"></p>
+        <button class="btn btn-primary" id="qRestart" type="button">Làm lại từ đầu</button>
+        <a class="btn btn-ghost" href="#tro-choi">Chơi trò chơi tiếp →</a>
+      </div>
+    </div>
+    <noscript>
+      <div class="quiz-static">
+        <h3>Đáp án 6 câu trắc nghiệm</h3>
+        <ol>
+          <li><b>Em KHÔNG nên chia sẻ rộng rãi trên Internet thông tin nào?</b><span class="ans">Đáp án B: Họ tên, địa chỉ và số điện thoại của em và gia đình.</span> <span>Họ tên, địa chỉ, số điện thoại là thông tin riêng. Chia sẻ rộng rãi sẽ giúp kẻ xấu tìm đến em và gia đình.</span></li>
+          <li><b>Máy tính có thể lưu trữ thông tin nào dưới đây?</b><span class="ans">Đáp án B: Rất nhiều thông tin: họ tên, ngày sinh, mật khẩu, ảnh, video, giọng nói…</span> <span>Máy tính lưu trữ được rất nhiều thông tin của em và gia đình, nên em phải bảo vệ cẩn thận.</span></li>
+          <li><b>Thông tin trong máy tính được trao đổi bằng cách nào?</b><span class="ans">Đáp án A: Qua thiết bị nhớ như USB, thẻ nhớ và qua Internet.</span> <span>Có hai cách trao đổi thông tin: qua thiết bị nhớ (USB, thẻ nhớ) và qua Internet.</span></li>
+          <li><b>Một người lạ trên mạng hỏi địa chỉ nhà của em. Em nên làm gì?</b><span class="ans">Đáp án C: Không cung cấp, và báo cho bố mẹ hoặc thầy cô.</span> <span>Không bao giờ cung cấp tên và địa chỉ cho người lạ. Hãy báo ngay cho người lớn để được giúp đỡ.</span></li>
+          <li><b>Em có nên gửi và nhận tệp từ người không quen biết không?</b><span class="ans">Đáp án B: Không nên — chỉ trao đổi tệp với người quen biết.</span> <span>Tệp từ người lạ có thể nguy hiểm. Em chỉ gửi và nhận tệp với người quen, khi được người lớn đồng ý.</span></li>
+          <li><b>Bảo vệ mật khẩu khi dùng máy tính nghĩa là gì?</b><span class="ans">Đáp án B: Giữ mật khẩu bí mật, không nói cho bất kỳ ai.</span> <span>Mật khẩu là chìa khóa riêng của em. Giữ bí mật mật khẩu là cách bảo vệ thông tin quan trọng nhất.</span></li>
+        </ol>
+      </div>
+    </noscript>
+  </section>
+
+  <!-- GAME -->
+  <section id="tro-choi">
+    <div class="sec-head">
+      <span class="num" style="background:var(--orange)">4</span>
+      <h2>Trò chơi: Nên hay Không nên?</h2>
+      <p>Đọc từng việc làm và chọn <b>NÊN</b> hoặc <b>KHÔNG NÊN</b>. Em chọn đúng được mấy tình huống?</p>
+    </div>
+    <span class="game-score">Đúng: <span id="gScore">0</span> / 6 tình huống</span>
+    <div class="ggrid" id="ggrid">
+      <div class="gcard"><p>1. Nói địa chỉ nhà của em cho một người lạ quen trên mạng.</p><div class="gbtns"><button type="button" class="gbtn yes">✓ NÊN</button><button type="button" class="gbtn no">✕ KHÔNG NÊN</button></div><div class="gnote" role="status"></div><p class="ganswer">Đáp án đúng: KHÔNG NÊN — Không cho người lạ biết tên và địa chỉ của em và gia đình.</p></div>
+      <div class="gcard"><p>2. Giữ mật khẩu bí mật, không nói cho bất kỳ ai.</p><div class="gbtns"><button type="button" class="gbtn yes">✓ NÊN</button><button type="button" class="gbtn no">✕ KHÔNG NÊN</button></div><div class="gnote" role="status"></div><p class="ganswer">Đáp án đúng: NÊN — Giữ bí mật mật khẩu là việc rất nên làm mỗi ngày.</p></div>
+      <div class="gcard"><p>3. Nhận một tệp lạ từ người em không quen biết.</p><div class="gbtns"><button type="button" class="gbtn yes">✓ NÊN</button><button type="button" class="gbtn no">✕ KHÔNG NÊN</button></div><div class="gnote" role="status"></div><p class="ganswer">Đáp án đúng: KHÔNG NÊN — Không gửi, không nhận tệp từ người không quen biết.</p></div>
+      <div class="gcard"><p>4. Báo cho bố mẹ khi có người lạ nhắn tin xin thông tin của em.</p><div class="gbtns"><button type="button" class="gbtn yes">✓ NÊN</button><button type="button" class="gbtn no">✕ KHÔNG NÊN</button></div><div class="gnote" role="status"></div><p class="ganswer">Đáp án đúng: NÊN — Báo cho người lớn là cách xử lý thông minh và an toàn.</p></div>
+      <div class="gcard"><p>5. Đăng ảnh và số điện thoại của gia đình lên mạng cho mọi người xem.</p><div class="gbtns"><button type="button" class="gbtn yes">✓ NÊN</button><button type="button" class="gbtn no">✕ KHÔNG NÊN</button></div><div class="gnote" role="status"></div><p class="ganswer">Đáp án đúng: KHÔNG NÊN — Thông tin riêng của gia đình cần được giữ kín, không chia sẻ rộng rãi.</p></div>
+      <div class="gcard"><p>6. Chỉ trao đổi tệp với người quen, khi được người lớn đồng ý.</p><div class="gbtns"><button type="button" class="gbtn yes">✓ NÊN</button><button type="button" class="gbtn no">✕ KHÔNG NÊN</button></div><div class="gnote" role="status"></div><p class="ganswer">Đáp án đúng: NÊN — Trao đổi tệp an toàn là chỉ với người quen và có người lớn đồng ý.</p></div>
+    </div>
+    <div class="game-done" id="gameDone"></div>
+  </section>
+
+  <!-- FINAL -->
+  <div class="final">
+    <h2>Bảo vệ thông tin là bảo vệ chính mình và gia đình!</h2>
+    <p>Trước khi rời máy tính, em hãy tự hỏi mình 4 câu này nhé:</p>
+    <ul class="checks">
+      <li><span class="tick">✓</span> Em có đang giữ kín họ tên, địa chỉ, số điện thoại của gia đình không?</li>
+      <li><span class="tick">✓</span> Em có giữ mật khẩu bí mật, không nói cho ai không?</li>
+      <li><span class="tick">✓</span> Em có tránh gửi và nhận tệp từ người lạ không?</li>
+      <li><span class="tick">✓</span> Khi có người lạ hỏi thông tin, em có báo cho bố mẹ, thầy cô không?</li>
+    </ul>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Nội dung bám sát <b>SGK Tin học lớp 3 — Bài 10: Bảo vệ thông tin khi dùng máy tính</b>, Chủ đề 4, trang 46–49.<br>
+    Web app ôn tập dành cho học sinh lớp 3 · Học xong, em hãy kể lại 3 cách bảo vệ thông tin cho bố mẹ nghe nhé!
+  </div>
+</footer>
+
+<script>
+/* ---------- FLASHCARDS ---------- */
+/* Thẻ nhớ đã có sẵn trong HTML; JavaScript chỉ gắn thao tác lật thẻ. */
+var fgrid = document.getElementById('fgrid');
+var flipped = {};
+fgrid.querySelectorAll('.flash').forEach(function(b, i){
+  b.addEventListener('click', function(){
+    b.classList.toggle('flipped');
+    flipped[i] = b.classList.contains('flipped');
+    var n = Object.keys(flipped).filter(function(k){return flipped[k];}).length;
+    document.getElementById('flipCount').textContent = 'Đã lật ' + n + ' / 6 thẻ';
+    document.getElementById('flipAllBtn').textContent = (n === 6) ? 'Úp lại tất cả thẻ' : 'Lật tất cả thẻ';
+  });
+});
+document.getElementById('flipAllBtn').addEventListener('click', function(){
+  var cards = fgrid.querySelectorAll('.flash');
+  var allOn = Array.prototype.every.call(cards, function(c){ return c.classList.contains('flipped'); });
+  cards.forEach(function(c, i){ c.classList.toggle('flipped', !allOn); flipped[i] = !allOn; });
+  document.getElementById('flipCount').textContent = 'Đã lật ' + (allOn ? 0 : 6) + ' / 6 thẻ';
+  this.textContent = allOn ? 'Lật tất cả thẻ' : 'Úp lại tất cả thẻ';
+});
+
+/* ---------- QUIZ ---------- */
+var quiz = [
+  {q:"Em KHÔNG nên chia sẻ rộng rãi trên Internet thông tin nào?",
+   opts:["Màu sắc em yêu thích","Họ tên, địa chỉ và số điện thoại của em và gia đình","Tên một bài hát em thích"],
+   correct:1, why:"Họ tên, địa chỉ, số điện thoại là thông tin riêng. Chia sẻ rộng rãi sẽ giúp kẻ xấu tìm đến em và gia đình."},
+  {q:"Máy tính có thể lưu trữ thông tin nào dưới đây?",
+   opts:["Chỉ lưu được tranh vẽ","Rất nhiều thông tin: họ tên, ngày sinh, mật khẩu, ảnh, video, giọng nói…","Máy tính không lưu được gì cả"],
+   correct:1, why:"Đúng rồi! Máy tính lưu trữ được rất nhiều thông tin của em và gia đình, nên em phải bảo vệ cẩn thận."},
+  {q:"Thông tin trong máy tính được trao đổi bằng cách nào?",
+   opts:["Qua thiết bị nhớ như USB, thẻ nhớ và qua Internet","Chỉ bằng cách hét thật to","Bằng cách viết thư tay rồi bỏ vào máy tính"],
+   correct:0, why:"Có hai cách trao đổi thông tin: qua thiết bị nhớ (USB, thẻ nhớ) và qua Internet."},
+  {q:"Một người lạ trên mạng hỏi địa chỉ nhà của em. Em nên làm gì?",
+   opts:["Trả lời ngay vì người đó hỏi rất lịch sự","Im lặng cũng được, nhưng cứ cho địa chỉ trường học","Không cung cấp, và báo cho bố mẹ hoặc thầy cô"],
+   correct:2, why:"Không bao giờ cung cấp tên và địa chỉ cho người lạ. Hãy báo ngay cho người lớn để được giúp đỡ."},
+  {q:"Em có nên gửi và nhận tệp từ người không quen biết không?",
+   opts:["Có, tệp nào cũng nhận được hết","Không nên — chỉ trao đổi tệp với người quen biết","Chỉ nhận tệp vào buổi tối"],
+   correct:1, why:"Tệp từ người lạ có thể nguy hiểm. Em chỉ gửi và nhận tệp với người quen, khi được người lớn đồng ý."},
+  {q:"Bảo vệ mật khẩu khi dùng máy tính nghĩa là gì?",
+   opts:["Viết mật khẩu lên bàn cho dễ nhớ","Giữ mật khẩu bí mật, không nói cho bất kỳ ai","Cho bạn thân biết để bạn giúp đăng nhập"],
+   correct:1, why:"Mật khẩu là chìa khóa riêng của em. Giữ bí mật mật khẩu là cách bảo vệ thông tin quan trọng nhất."}
+];
+var qi = 0, qScore = 0, qAnswered = false;
+var qText = document.getElementById('qText'), qOpts = document.getElementById('qOpts'),
+    qStep = document.getElementById('qStep'), qScoreEl = document.getElementById('qScore'),
+    qBar = document.getElementById('qBar'), qFb = document.getElementById('qFeedback'),
+    qNext = document.getElementById('qNext');
+var letters = ['A','B','C'];
+function renderQ(){
+  qAnswered = false;
+  var item = quiz[qi];
+  qStep.textContent = 'Câu ' + (qi+1) + ' / ' + quiz.length;
+  qScoreEl.textContent = qScore;
+  qBar.style.width = (qi / quiz.length * 100) + '%';
+  qText.textContent = item.q;
+  qFb.className = 'feedback'; qFb.innerHTML = '';
+  qNext.classList.remove('show');
+  qNext.textContent = (qi === quiz.length - 1) ? 'Xem kết quả 🏁' : 'Câu tiếp theo →';
+  qOpts.innerHTML = '';
+  item.opts.forEach(function(text, idx){
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'opt';
+    btn.innerHTML = '<span class="letter">' + letters[idx] + '</span><span>' + text + '</span>';
+    btn.addEventListener('click', function(){ answer(idx, btn); });
+    qOpts.appendChild(btn);
+  });
+}
+function answer(idx, btn){
+  if (qAnswered) return;
+  qAnswered = true;
+  var item = quiz[qi];
+  var buttons = qOpts.querySelectorAll('.opt');
+  buttons.forEach(function(b, i){
+    b.disabled = true;
+    if (i === item.correct) b.classList.add('correct');
+  });
+  var good = idx === item.correct;
+  if (good) { qScore++; qScoreEl.textContent = qScore; }
+  else { btn.classList.add('wrong'); }
+  qFb.className = 'feedback show ' + (good ? 'good' : 'bad');
+  qFb.innerHTML = '<b>' + (good ? '🎉 Đúng rồi, giỏi quá!' : '💡 Chưa đúng rồi — đáp án đúng là ' + letters[item.correct] + '.') + '</b>' + item.why;
+  qBar.style.width = ((qi+1) / quiz.length * 100) + '%';
+  qNext.classList.add('show');
+  qNext.focus();
+}
+qNext.addEventListener('click', function(){
+  if (qi < quiz.length - 1) { qi++; renderQ(); }
+  else {
+    document.getElementById('quizPlay').style.display = 'none';
+    var res = document.getElementById('quizResult');
+    res.classList.add('show');
+    var stars = qScore >= 6 ? '⭐⭐⭐' : (qScore >= 4 ? '⭐⭐☆' : '⭐☆☆');
+    document.getElementById('rStars').textContent = stars;
+    document.getElementById('rTitle').textContent =
+      qScore >= 6 ? 'Xuất sắc! Em là Hiệp sĩ Bảo vệ Thông tin!' :
+      qScore >= 4 ? 'Tốt lắm! Em nhớ bài rất khá!' : 'Cố lên nhé! Ôn lại kiến thức rồi thử lại nào!';
+    document.getElementById('rText').textContent =
+      'Em trả lời đúng ' + qScore + ' / ' + quiz.length + ' câu. Hãy nhớ thông điệp vàng: Bảo vệ thông tin là bảo vệ chính mình và gia đình!';
+  }
+});
+document.getElementById('qRestart').addEventListener('click', function(){
+  qi = 0; qScore = 0;
+  document.getElementById('quizResult').classList.remove('show');
+  document.getElementById('quizPlay').style.display = '';
+  renderQ();
+});
+renderQ();
+
+/* ---------- GAME: NÊN / KHÔNG NÊN ---------- */
+var gameData = [
+  {text:"Nói địa chỉ nhà của em cho một người lạ quen trên mạng.", yes:false, note:"Không cho người lạ biết tên và địa chỉ của em và gia đình."},
+  {text:"Giữ mật khẩu bí mật, không nói cho bất kỳ ai.", yes:true, note:"Giữ bí mật mật khẩu là việc rất nên làm mỗi ngày."},
+  {text:"Nhận một tệp lạ từ người em không quen biết.", yes:false, note:"Không gửi, không nhận tệp từ người không quen biết."},
+  {text:"Báo cho bố mẹ khi có người lạ nhắn tin xin thông tin của em.", yes:true, note:"Báo cho người lớn là cách xử lý thông minh và an toàn."},
+  {text:"Đăng ảnh và số điện thoại của gia đình lên mạng cho mọi người xem.", yes:false, note:"Thông tin riêng của gia đình cần được giữ kín, không chia sẻ rộng rãi."},
+  {text:"Chỉ trao đổi tệp với người quen, khi được người lớn đồng ý.", yes:true, note:"Đúng rồi! Trao đổi tệp an toàn là chỉ với người quen và có người lớn đồng ý."}
+];
+/* Tình huống trò chơi đã có sẵn trong HTML; JavaScript chỉ gắn thao tác chọn đáp án. */
+var ggrid = document.getElementById('ggrid');
+var gDone = 0, gCorrect = 0;
+ggrid.querySelectorAll('.gcard').forEach(function(card, i){
+  var g = gameData[i];
+  if (!g) return;
+  var btns = card.querySelectorAll('.gbtn');
+  var note = card.querySelector('.gnote');
+  btns.forEach(function(btn, bi){
+    btn.addEventListener('click', function(){
+      if (card.dataset.done) return;
+      card.dataset.done = '1';
+      var pickedYes = bi === 0;
+      var good = pickedYes === g.yes;
+      btn.classList.add(good ? 'picked-good' : 'picked-bad');
+      btns.forEach(function(b){ b.disabled = true; });
+      if (good) gCorrect++;
+      gDone++;
+      document.getElementById('gScore').textContent = gCorrect;
+      note.className = 'gnote show ' + (good ? 'good' : 'bad');
+      note.textContent = (good ? '🎉 Đúng rồi! ' : '💡 Chưa đúng. ') + g.note;
+      if (gDone === gameData.length) {
+        var done = document.getElementById('gameDone');
+        done.classList.add('show');
+        done.textContent = gCorrect === 6
+          ? '🏆 Tuyệt vời! Em phân biệt đúng cả 6 tình huống — em đã sẵn sàng bảo vệ thông tin của mình!'
+          : 'Em đúng ' + gCorrect + ' / 6 tình huống. Đọc lại phần Kiến thức cần nhớ rồi chơi lại nhé — làm lại bằng cách tải lại trang.';
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
